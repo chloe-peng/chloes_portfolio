@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1690 800" width="1690" height="800">
+<defs>
+<marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#D72F19"/></marker>
+<marker id="ah-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1D152C"/></marker>
+</defs>
+<rect width="1690" height="800" rx="24" fill="#F1E7DB"/>
+<g id="menu_items">
+<rect x="76" y="110" width="730" height="228" rx="16" fill="#FFFFFF" stroke="#1D152C" stroke-width="2"/>
+<path d="M76,166 V126 a16,16 0 0 1 16,-16 H790 a16,16 0 0 1 16,16 V166 Z" fill="#1D152C"/>
+<text x="98" y="145.2" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">menu_items</text>
+<rect x="77" y="166" width="728" height="40" fill="#F1E7DB"/>
+<text x="122" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">id</text>
+<text x="122" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">1</text>
+<text x="122" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">12</text>
+<text x="122" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">17</text>
+<text x="150" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">name</text>
+<text x="150" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Bibimbap</text>
+<text x="150" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Fried Rice Cakes</text>
+<text x="150" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Water</text>
+<text x="360" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">category</text>
+<text x="360" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">entrees</text>
+<text x="360" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">sides</text>
+<text x="360" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">drinks</text>
+<text x="480" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">add_ons</text>
+<text x="480" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Extra Meat*Extra Tofu</text>
+<text x="480" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start"></text>
+<text x="480" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start"></text>
+<text x="792" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">base_price</text>
+<text x="792" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">11.00</text>
+<text x="792" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">6.00</text>
+<text x="792" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1.00</text>
+<line x1="77" y1="250" x2="805" y2="250" stroke="#F1E7DB" stroke-width="1.5"/>
+<line x1="77" y1="294" x2="805" y2="294" stroke="#F1E7DB" stroke-width="1.5"/>
+</g>
+<g id="add_on_items">
+<rect x="76" y="510" width="460" height="140" rx="16" fill="#FFFFFF" stroke="#1D152C" stroke-width="2"/>
+<path d="M76,566 V526 a16,16 0 0 1 16,-16 H520 a16,16 0 0 1 16,16 V566 Z" fill="#1D152C"/>
+<text x="98" y="545.2" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">add_on_items</text>
+<rect x="77" y="566" width="458" height="40" fill="#F1E7DB"/>
+<text x="122" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">id</text>
+<text x="122" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">4</text>
+<text x="222" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">item_id</text>
+<text x="222" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">1</text>
+<text x="250" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">name</text>
+<text x="250" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Extra Meat</text>
+<text x="522" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">price</text>
+<text x="522" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">3.00</text>
+</g>
+<g id="kami_order_items">
+<rect x="910" y="110" width="730" height="272" rx="16" fill="#FFFFFF" stroke="#1D152C" stroke-width="2"/>
+<path d="M910,166 V126 a16,16 0 0 1 16,-16 H1624 a16,16 0 0 1 16,16 V166 Z" fill="#1D152C"/>
+<text x="932" y="145.2" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">kami_order_items</text>
+<rect x="911" y="166" width="728" height="40" fill="#F1E7DB"/>
+<text x="952" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">id</text>
+<text x="952" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">32</text>
+<text x="952" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">33</text>
+<text x="952" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">34</text>
+<text x="952" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">35</text>
+<text x="1048" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">order_id</text>
+<text x="1048" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">24</text>
+<text x="1048" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">24</text>
+<text x="1048" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">24</text>
+<text x="1048" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">24</text>
+<text x="1178" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">menu_item_id</text>
+<text x="1178" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">1</text>
+<text x="1178" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">4</text>
+<text x="1178" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">12</text>
+<text x="1178" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">17</text>
+<text x="1206" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">item_name</text>
+<text x="1206" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Bibimbap</text>
+<text x="1206" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Extra Meat</text>
+<text x="1206" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Fried Rice Cakes</text>
+<text x="1206" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="start">Water</text>
+<text x="1452" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">price</text>
+<text x="1452" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">11.00</text>
+<text x="1452" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">3.00</text>
+<text x="1452" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">6.00</text>
+<text x="1452" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1.00</text>
+<text x="1480" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="start">type</text>
+<rect x="1476" y="215.0" width="52" height="26" rx="13" fill="#D72F19"/>
+<text x="1502.0" y="233.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">item</text>
+<rect x="1476" y="259.0" width="61" height="26" rx="13" fill="#FEBF43"/>
+<text x="1506.5" y="277.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="middle">addon</text>
+<rect x="1476" y="303.0" width="52" height="26" rx="13" fill="#1D152C"/>
+<text x="1502.0" y="321.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">side</text>
+<rect x="1476" y="347.0" width="61" height="26" rx="13" fill="#1D152C"/>
+<text x="1506.5" y="365.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">drink</text>
+<text x="1626" y="190.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">quantity</text>
+<text x="1626" y="233.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1</text>
+<text x="1626" y="277.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1</text>
+<text x="1626" y="321.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1</text>
+<text x="1626" y="365.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1</text>
+<line x1="911" y1="250" x2="1639" y2="250" stroke="#F1E7DB" stroke-width="1.5"/>
+<line x1="911" y1="294" x2="1639" y2="294" stroke="#F1E7DB" stroke-width="1.5"/>
+<line x1="911" y1="338" x2="1639" y2="338" stroke="#F1E7DB" stroke-width="1.5"/>
+</g>
+<g id="kami_orders">
+<rect x="910" y="510" width="556" height="140" rx="16" fill="#FFFFFF" stroke="#1D152C" stroke-width="2"/>
+<path d="M910,566 V526 a16,16 0 0 1 16,-16 H1450 a16,16 0 0 1 16,16 V566 Z" fill="#1D152C"/>
+<text x="932" y="545.2" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">kami_orders</text>
+<rect x="911" y="566" width="554" height="40" fill="#F1E7DB"/>
+<text x="952" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#D72F19" text-anchor="end">id</text>
+<text x="952" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#D72F19" text-anchor="end">24</text>
+<text x="1062" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">subtotal</text>
+<text x="1062" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">21.00</text>
+<text x="1142" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">tax</text>
+<text x="1142" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">1.68</text>
+<text x="1222" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">tip</text>
+<text x="1222" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">2.00</text>
+<text x="1322" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">total</text>
+<text x="1322" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">24.68</text>
+<text x="1452" y="590.7" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="700" fill="#1D152C" text-anchor="end">pickup_time</text>
+<text x="1452" y="633.8" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1D152C" text-anchor="end">11:20am</text>
+</g>
+<circle cx="806" cy="228.0" r="5" fill="#D72F19"/>
+<path d="M806,228.0 C856.0,228.0 856.0,228.0 906,228.0" fill="none" stroke="#D72F19" stroke-width="2.5" marker-end="url(#ah-red)"/>
+<circle cx="806" cy="272.0" r="5" fill="#D72F19"/>
+<path d="M806,272.0 C856.0,272.0 856.0,316.0 906,316.0" fill="none" stroke="#D72F19" stroke-width="2.5" marker-end="url(#ah-red)"/>
+<circle cx="806" cy="316.0" r="5" fill="#D72F19"/>
+<path d="M806,316.0 C856.0,316.0 856.0,360.0 906,360.0" fill="none" stroke="#D72F19" stroke-width="2.5" marker-end="url(#ah-red)"/>
+<circle cx="536" cy="628.0" r="5" fill="#D72F19"/>
+<path d="M536,628.0 H818.0 C868.0,628.0 848.0,272.0 906,272.0" fill="none" stroke="#D72F19" stroke-width="2.5" marker-end="url(#ah-red)"/>
+<path d="M76,628.0 C28,628.0 28,228.0 72,228.0" fill="none" stroke="#1D152C" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah-navy)"/>
+<circle cx="76" cy="628.0" r="5" fill="#1D152C"/>
+<path d="M1014.0,382 V434 H938 V506" fill="none" stroke="#1D152C" stroke-width="2.5" marker-end="url(#ah-navy)"/>
+<circle cx="1014.0" cy="382" r="5" fill="#1D152C"/>
+<text x="1032.0" y="417.4" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1D152C" text-anchor="start">4 lines, 1 order</text>
+<rect x="724.48" y="59" width="267.04" height="32" rx="16" fill="#FEBF43"/>
+<text x="858" y="81.0" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1D152C" text-anchor="middle">Name + price copied at checkout</text>
+<rect x="76" y="684" width="600" height="96" rx="14" fill="#FFFFFF" fill-opacity="0.6"/>
+<text x="96" y="710.3" font-family="'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="700" fill="#1D152C" text-anchor="start">KEY</text>
+<line x1="96" y1="734" x2="140" y2="734" stroke="#D72F19" stroke-width="2.5" marker-end="url(#ah-red)"/>
+<text x="152" y="739.0" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1D152C" text-anchor="start">Looked up by menu_item_id + type</text>
+<line x1="96" y1="762" x2="140" y2="762" stroke="#1D152C" stroke-width="2.5" marker-end="url(#ah-navy)"/>
+<text x="152" y="767.0" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1D152C" text-anchor="start">Foreign key</text>
+<line x1="376" y1="762" x2="420" y2="762" stroke="#1D152C" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah-navy)"/>
+<text x="432" y="767.0" font-family="Satoshi, Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1D152C" text-anchor="start">Add-on's parent dish</text>
+</svg>

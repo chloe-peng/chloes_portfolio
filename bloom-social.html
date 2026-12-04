@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom Social Case Study</title>
+  <meta name="description" content="Designing the Discover tab and event system for Bloom Social, a nonprofit, non-algorithmic social app by nenos Inc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/case-study.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Chloe Peng, home"><img src="images/bloom/logo.webp" alt=""></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="resume.html">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Bloom Social">
+    <img class="hero__image" src="images/bloom/hero-phones.webp" alt="Three Bloom Social screens: creating an event, the Discover feed, and an event post">
+    <div class="hero__text">
+      <ul class="tags">
+        <li>E2E Design</li>
+        <li>Interaction Design</li>
+        <li>UX Research</li>
+      </ul>
+      <h1>Helping people find what's happening around them, and who's going too.</h1>
+    </div>
+  </section>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>UX Designer, UX Researcher</dd></div>
+    <div><dt>Team</dt><dd>5 Designers | 1 Product M. | 1 Design M.</dd></div>
+    <div><dt>Timeline</dt><dd>16 Weeks · May – Aug 2025</dd></div>
+    <div><dt>Client</dt><dd>nenos Inc. via Develop for Good</dd></div>
+    <div><dt>Tools</dt><dd>Figma, FigJam, UserTesting, Notion</dd></div>
+  </dl>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sections">
+      <button class="sidebar__toggle" type="button" aria-label="Collapse sections" aria-expanded="true">‹</button>
+      <span class="label">Sections</span>
+      <ul class="toc">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#flows">Flows</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ul>
+      <div class="progress">
+        <div class="progress__bar"><div class="progress__fill"></div></div>
+        <div class="progress__count">1 / 8</div>
+        <!-- <span class="label">Up next</span>
+        <div class="progress__next">Problem</div> -->
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <!-- 01 OVERVIEW -->
+      <section class="section" id="overview">
+        <span class="eyebrow">01 — Overview</span>
+        <h2>How might a non-algorithmic social app help people show up to their own community?</h2>
+        <span class="chip">7 connected flows in 16 weeks</span>
+        <div class="body">
+          <p>nenos Inc. built Bloom Social to get people off their screens and into local spaces. But users could only find people already in their contacts. In 16 weeks, our team of 7 designed the Discover tab and the event system behind it: 7 connected flows across the app. I owned the interaction flows and the Now and Create tabs, so event posts fit into the app people already used.</p>
+        </div>
+
+        <ul class="stats stats--accent">
+          <li><b>+13.5 pts</b>task completion</li>
+          <li><b>−24%</b>reported task difficulty</li>
+          <li><b>Up to 39%</b>faster event creation</li>
+          <li><b>27</b>usability testers, plus 105 surveys and 9 interviews</li>
+        </ul>
+        <p class="caption">Usability results, Round 1 (24 testers) → Round 2 (3 testers).</p>
+
+        <figure class="media media--pad">
+          <div class="screens">
+            <figure class="screen">
+              <video src="images/bloom/event.mp4" poster="images/bloom/event-poster.webp" data-autoplay-on-view controls muted loop playsinline preload="metadata" aria-label="Finding an event on the Discover tab"></video>
+              <figcaption><b>Finding events</b>Browse what's nearby</figcaption>
+            </figure>
+            <figure class="screen">
+              <video src="images/bloom/filter.mp4" poster="images/bloom/filter-poster.webp" controls muted loop playsinline preload="metadata" aria-label="Filtering events by location and price"></video>
+              <figcaption><b>Filtering events</b>By distance, price and date</figcaption>
+            </figure>
+            <figure class="screen">
+              <video src="images/bloom/create-event.mp4" poster="images/bloom/create-event-poster.webp" controls muted loop playsinline preload="metadata" aria-label="Creating an event"></video>
+              <figcaption><b>Creating events</b>As easy as making a post</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="cards">
+          <div class="card"><span class="label">Research synthesis</span><p>Analyzed 105 survey responses and 9 interviews; ran the competitive analysis.</p></div>
+          <div class="card"><span class="label">Interaction flows</span><p>Mapped the 3 guest and host flows the team designed from.</p></div>
+          <div class="card"><span class="label">Now &amp; Create tabs</span><p>Primary UX designer; built event posts into the app's existing posting flow.</p></div>
+          <div class="card"><span class="label">App-wide consistency</span><p>Redesigned pages outside Discover so the new features felt native to the app.</p></div>
+        </div>
+      </section>
+
+      <!-- 02 PROBLEM -->
+      <section class="section" id="problem">
+        <span class="eyebrow">02 — Problem</span>
+        <h2>Social media shows you events. Just not ones you can actually go to.</h2>
+        <span class="chip">86% find events through social media</span>
+        <div class="body">
+          <p>86% of people we surveyed find events through social media. Yet the events they find are too far away, or they hear about them after the fact. For an app built on local connection, Bloom had a gap: users could only find people in their contacts, not the community around them.</p>
+        </div>
+        <p class="hmw"><span>How might we</span>help people engage with their local community, and help hosts build one?</p>
+      </section>
+
+      <!-- 03 RESEARCH -->
+      <section class="section" id="research">
+        <span class="eyebrow">03 — Research</span>
+        <h2>People decide whether to go based on four things: cost, distance, who's going, and whether it's for them.</h2>
+        <span class="chip">105 surveys · 9 interviews · 4 competitors</span>
+        <div class="body">
+          <p>We analyzed 105 survey responses and 9 interviews with people who use social media to find things to do, then affinity-mapped the findings into 6 themes and 2 personas focused on Gen Z and millennials. I ran a competitive analysis of 4 platforms to find where Bloom could stand out.</p>
+        </div>
+
+        <ul class="stats">
+          <li><b>86%</b>find events through social media</li>
+          <li><b>88%</b>are open to joining a local community</li>
+          <li><b>68%</b>want a feed personalized to their interests</li>
+        </ul>
+
+        <figure class="media media--pad">
+          <img class="narrow" src="images/bloom/affinity-insights.webp" alt="Sticky notes from user interviews clustered around a theme: preference for content based on interests" loading="lazy">
+        </figure>
+        <p class="caption">One of the 6 affinity-map themes: people want content based on their interests.</p>
+
+        <ol class="insights">
+          <li>
+            <h3><span>01</span>Cost and distance decide first.</h3>
+            <p class="arrow">Every event card shows a price and a distance tag, and search works from your current location.</p>
+          </li>
+          <li>
+            <h3><span>02</span>People trust people, not star ratings.</h3>
+            <p class="arrow">nenos turned down ratings and reviews because they would hurt creators. We showed social proof instead: friends going, likes and comments.</p>
+          </li>
+          <li>
+            <h3><span>03</span>Interest beats popularity.</h3>
+            <p class="arrow">Discover shows nearby events tagged with your interests, not what's trending.</p>
+          </li>
+          <li>
+            <h3><span>04</span>No app is both local and visual.</h3>
+            <p>Nextdoor and Mastodon are text-heavy boards with limited moderation, so they're mostly used by older users to share information and resources, not to find things to do. Instagram and S'more are visual but broad and algorithmic: events surface too late, and details like location and RSVP are hard to find.</p>
+            <p class="arrow">Bloom fills the visual + local gap, and each event gets one page that holds every detail.</p>
+          </li>
+        </ol>
+
+        <figure class="media media--pad">
+          <img src="images/bloom/bloom-comp-analysis.svg" alt="Competitive analysis 2×2. Nextdoor and Mastodon sit in text-first and local; Instagram and S'more in visual-first and broad; Bloom Social alone in visual-first and local." loading="lazy">
+        </figure>
+      </section>
+
+      <!-- 04 FLOWS -->
+      <section class="section" id="flows">
+        <span class="eyebrow">04 — Flows</span>
+        <h2>Before any screens, I mapped how guests and hosts would move through events together.</h2>
+        <span class="chip">3 guest and host flows</span>
+        <div class="body">
+          <p>I built 3 flows covering search, RSVP, invites, updates and posting after the event. The team used them as the blueprint for the 7 screens and flows we split up.</p>
+        </div>
+
+        <div class="tabs" data-tabs>
+          <div class="tabs__list" role="tablist" aria-label="User flows">
+            <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Search &amp; filter</button>
+            <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Event updates</button>
+            <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Community recommendations</button>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <img src="images/bloom/bloom-flow-search-filter.svg" alt="Flow: a host creates and tags an event; guests find it on Discover or through search by location, interest, cost and date." loading="lazy">
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <img src="images/bloom/bloom-flow-event-updates.svg" alt="Flow: a guest searches, RSVPs, joins the host's group chat, gets updates, and tags the event in a post afterwards." loading="lazy">
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <img src="images/bloom/bloom-flow-community-recs.svg" alt="Flow: a guest finds an event on Discover, RSVPs Going and invites a friend, who opens the app and RSVPs too." loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 DESIGN -->
+      <section class="section" id="design">
+        <span class="eyebrow">05 — Design decisions</span>
+        <h2>Events had to feel like posts, not a second app.</h2>
+        <span class="chip">I owned the Now &amp; Create tabs</span>
+        <div class="body">
+          <p>nenos warned us early that a separate event layout would pull Bloom away from being a social app. I owned the Now and Create tabs, where events meet everyday posting, so my job was to make the two feel like one system.</p>
+        </div>
+
+        <div class="decision">
+          <span class="num">DECISION 01</span>
+          <h3>Two choices instead of four</h3>
+          <div class="body">
+            <p>The original Create tab had separate icons for photo, camera and text, and 33% of round 1 testers weren't confident on that screen. Adding Event as a fourth tab made it more crowded. Now, tapping Create asks one question: <em>Post or Event?</em> In round 2, all 3 testers completed the task.</p>
+          </div>
+          <figure class="media media--pad">
+            <div class="screens screens--2">
+              <figure class="screen">
+                <img src="images/bloom/create-early.webp" alt="Early Create screen with four tabs: Photos, Camera, Text, Event" loading="lazy">
+                <figcaption><b>Before</b>Four tabs to choose from</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/bloom/create-final.webp" alt="Final Create pop-up asking What are you creating today, with Post and Event options" loading="lazy">
+                <figcaption><b>After</b>One question: Post or Event?</figcaption>
+              </figure>
+            </div>
+          </figure>
+        </div>
+
+        <div class="decision">
+          <span class="num">DECISION 02</span>
+          <h3>Tag an event the way you tag a location</h3>
+          <blockquote class="quote">“There are different layouts for different processes, so I have to do different things.”<cite>Round 1 tester</cite></blockquote>
+          <div class="body">
+            <p>I rebuilt the post flow to match event creation, and made event tagging work just like location tagging, a pattern users already knew.</p>
+          </div>
+          <figure class="media media--pad">
+            <div class="screens screens--2">
+              <figure class="screen">
+                <img src="images/bloom/post-lofi.webp" alt="Lo-fi Create Post screen with location, AI content, tags, tag people and audience rows" loading="lazy">
+                <figcaption><b>Lo-fi</b>Post creation, rebuilt to match events</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/bloom/post-final.webp" alt="Hi-fi Create Post screen with a location row and a Journaling Circle event tag" loading="lazy">
+                <figcaption><b>Hi-fi</b>Events tag just like locations</figcaption>
+              </figure>
+            </div>
+          </figure>
+        </div>
+
+        <div class="decision">
+          <span class="num">DECISION 03</span>
+          <h3>Every post leads somewhere</h3>
+          <div class="body">
+            <p>On the Now feed, each tagged post gets a callout card: <em>Open in Maps</em> for a place, <em>View Event</em> for an event. Comment previews sit underneath to start conversations. Your friends' posts become a way to find events.</p>
+          </div>
+          <figure class="media media--pad">
+            <div class="screens">
+              <figure class="screen">
+                <img src="images/bloom/now-lofi.webp" alt="Lo-fi Now feed with location and event callout cards" loading="lazy">
+                <figcaption><b>Lo-fi</b>Callouts for places and events</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/bloom/now-final.webp" alt="Hi-fi Now feed: a cafe post with Open in Maps and a concert post with View Event" loading="lazy">
+                <figcaption><b>Hi-fi feed</b>Open in Maps or View Event</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/bloom/now-post-detail.webp" alt="Hi-fi post detail with the location callout and interest tags" loading="lazy">
+                <figcaption><b>Post detail</b>Same pattern, one tap deeper</figcaption>
+              </figure>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 06 TESTING -->
+      <section class="section" id="testing">
+        <span class="eyebrow">06 — Testing</span>
+        <h2>Two rounds of testing, from mid-fi to hi-fi.</h2>
+        <span class="chip">27 testers across 2 rounds</span>
+
+        <div class="cards">
+          <div class="card">
+            <span class="label">Round 1 · 24 testers · mid-fi</span>
+            <p>Navigation was clear, but small gaps added up. People weren't sure whether search used their location, so we added <em>Search by current location</em>. The Create tab confused a third of testers, which led to decision 1.</p>
+          </div>
+          <div class="card">
+            <span class="label">Round 2 · 3 testers · hi-fi</span>
+            <p>Though we only had 3 testers, they each went through a 45-step protocol that covered every feature in the app. Fixes were smaller this time: clearer signs for announcements on the event page, and labels that show when a search tag is selected.</p>
+          </div>
+        </div>
+
+        <figure class="media">
+          <img src="images/bloom/testing-round1.webp" alt="Usability test synthesis board: tasks across the top, testers down the side, with sticky notes for each result" loading="lazy">
+        </figure>
+        <p class="caption">Usability test synthesis: every task, every tester.</p>
+      </section>
+
+      <!-- 07 IMPACT -->
+      <section class="section" id="impact">
+        <span class="eyebrow">07 — Impact</span>
+        <h2>We handed nenos a Discover tab ready to build, and the case for building it.</h2>
+        <span class="chip">3 of 3 round 2 testers would use it</span>
+
+        <ul class="stats stats--accent">
+          <li><b>+13.5 pts</b>task completion</li>
+          <li><b>−24%</b>reported difficulty</li>
+          <li><b>Up to 39%</b>faster event creation</li>
+          <li><b>3 of 3</b>round 2 testers said they would use an app like this</li>
+        </ul>
+        <p class="caption">Round 1 (24 testers) → Round 2 (3 testers).</p>
+
+        <div class="body" style="margin-top:24px">
+          <p>We delivered 7 connected flows and a streamlined design system for developer handoff. At Develop for Good's 2025 Demo Day, we presented to professionals from Bloomberg and HPE, and the work was recognized for its storytelling. nenos estimates the platform could reach over 1 million people, including small and minority-owned businesses and community groups.</p>
+        </div>
+
+        <div class="testimonials">
+          <blockquote class="testimonial">
+            <p>“…we have been super impressed with their deliverables.”</p>
+            <footer><img src="images/bloom/matthew.webp" alt=""><span><b>Matthew</b>, CEO of nenos Inc.</span></footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>“Loved the story — well thought out!”</p>
+            <footer><span><b>Mandar</b>, HPE</span></footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 08 REFLECTION -->
+      <section class="section" id="reflection">
+        <span class="eyebrow">08 — Reflection</span>
+        <h2>What I learned</h2>
+        <span class="chip">3 lessons I'm keeping</span>
+
+        <div class="cards">
+          <div class="card">
+            <h3>New features should feel like old habits.</h3>
+            <p>Event tagging worked because it copied location tagging, a pattern people already knew. The less there is to learn, the faster people take a new feature on.</p>
+          </div>
+          <div class="card">
+            <h3>Fewer choices, more confidence.</h3>
+            <p>Adding a fourth option to the Create tab made it worse. Cutting it down to two fixed it. Sometimes the best change is a removal.</p>
+          </div>
+          <div class="card">
+            <h3>Design for the whole app, not just your screen.</h3>
+            <p>Owning the pages where events meet everyday posting taught me to think in systems. One feature only works if everything around it makes room for it.</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">If we had more time</h3>
+        <ol class="more-time">
+          <li><strong>Test with more people.</strong> Round 2 had only 3 testers. A larger round would show whether the gains hold up.</li>
+          <li><strong>Go deeper on personalization.</strong> We'd improve the interest-based recommendations so Discover feels more personal.</li>
+          <li><strong>Carry the design system across the app.</strong> Right now it covers our flows. Extending it would make the whole app consistent.</li>
+        </ol>
+      </section>
+
+      <section class="end" aria-label="End of case study">
+        <span class="label">Case study complete</span>
+        <h2>Thanks for reading.</h2>
+        <div class="buttons">
+          <a class="btn btn--ghost" href="https://www.figma.com/proto/RGo2XInITTfcluctrj0mIm/nenos-Inc.?page-id=3548%3A12008&amp;node-id=3995-15624&amp;viewport=786%2C193%2C0.06&amp;t=APH5VWLQaoTPw5dQ-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=3552%3A30929" target="_blank" rel="noopener">View the prototype ↗</a>
+          <a class="btn btn--dark" href="index.html#work">View more work →</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="js/case-study.js"></script>
+</body>
+</html>
