@@ -1,0 +1,515 @@
+/* ==========================================================================
+   components.css: shared components for every page
+   Load after tokens.css and base.css. Mobile-first: base rules are the 390
+   layout, then @media (min-width: 768px) and (min-width: 1024px) add to it.
+   Uses tokens only. See components.html for a live preview of everything.
+
+   Contents
+   1. Header + nav (mobile menu is controlled by js/main.js)
+   2. Footer
+   3. Chips
+   4. Case-study cards + grid
+   5. About blocks + photo grid
+   6. Experience items
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Header + nav
+   Mobile: 50px bar, logo left, hamburger right, menu drops down under the bar.
+   Desktop (1024+): 70px bar, pill links on the right, no hamburger.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+}
+
+.site-header__inner {
+  position: relative;  /* the mobile menu panel positions against this */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height-sm);
+}
+
+.site-header__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.site-header__logo img {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- Hamburger button ---------- */
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;               /* 44px touch target, icon itself is 24 wide */
+  height: 44px;
+  margin-right: calc(var(--space-3) * -1);  /* so the icon (not the hit area) lines up with the gutter */
+  color: var(--color-primary);
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.nav-toggle__bars {
+  position: relative;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle__bars::before { transform: translateY(-7px); }
+.nav-toggle__bars::after  { transform: translateY(7px); }
+
+/* open state: bars turn into an X */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars { background-color: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after  { transform: rotate(-45deg); }
+
+/* ---------- Nav: mobile menu panel ----------
+   Hidden only when JS is running (html.js), so the links still show if JS fails.
+   visibility:hidden also takes the closed links out of the Tab order. */
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav__link {
+  display: block;
+  padding-block: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+.js .site-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-2) var(--page-gutter) var(--space-6);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-divider);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(var(--space-2) * -1));
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.js .site-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* ---------- Nav: desktop pills ---------- */
+
+@media (min-width: 1024px) {
+  .site-header__inner {
+    height: var(--header-height-lg);
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .js .site-nav,
+  .site-nav {
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-nav__link {
+    padding: var(--chip-pad-y) var(--space-5);  /* 6.5 / 20 from Figma */
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-primary);
+    font-family: var(--font-ui);
+    font-size: var(--text-nav);
+    line-height: var(--leading-heading);
+  }
+
+  .site-nav__link:hover {
+    border-color: var(--color-primary);
+  }
+
+  .site-nav__link[aria-current="page"] {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-footer);  /* white */
+  }
+}
+
+
+/* ==========================================================================
+   2. Footer
+   Mobile: stacked. Desktop (1024+): two columns, 120 apart.
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-footer);
+  color: var(--color-on-footer);
+  padding-block: var(--space-12);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-on-footer);  /* blue outline would vanish on the blue footer */
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.site-footer__label {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-on-footer);
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+
+.contact-link:hover span {
+  text-decoration: underline;
+}
+
+.contact-link svg {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.site-footer__tea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.site-footer__teapot {
+  width: clamp(5rem, 3.5rem + 6vw, 8.5rem);
+  height: auto;
+}
+
+.site-footer__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-footer);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    padding-block: var(--space-16);
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-30);
+  }
+
+  .site-footer__tea {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+
+/* ==========================================================================
+   3. Chips
+   Outline pills for roles/skills. Put them in a <ul class="chip-list" role="list">.
+   ========================================================================== */
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--chip-pad-y) var(--chip-pad-x);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-size: var(--text-chip);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .chip {
+    font-family: var(--font-ui);  /* Open decision 3 in DESIGN.md: delete this rule to keep Satoshi everywhere */
+  }
+}
+
+
+/* ==========================================================================
+   4. Case-study cards
+   .case-grid holds the cards. Add .case-card--feature to the first card for the
+   large desktop layout (image beside text, full width). Other cards sit two
+   to a row on desktop. The whole card is clickable via the title link.
+   ========================================================================== */
+
+.case-grid {
+  display: grid;
+  gap: var(--space-5);  /* 20 mobile */
+}
+
+.case-card {
+  position: relative;  /* for the stretched title link */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.case-card:hover {
+  transform: translateY(calc(var(--space-1) * -1));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.08);
+}
+
+.case-card:has(a:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.case-card__media {
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-placeholder);  /* shows until a real image is in */
+}
+
+.case-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.case-card__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.case-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-card__title a:focus-visible {
+  outline: none;  /* the card gets the outline instead, see :has() above */
+}
+
+.case-card__title a::after {  /* stretches the link over the whole card */
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.case-card__text {
+  color: var(--color-text-body);
+  font-size: var(--text-body);
+}
+
+@media (min-width: 768px) {
+  .case-card__body {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);  /* ~22 in Figma */
+  }
+
+  .case-card--feature {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: var(--space-16);  /* 64 between image and text */
+  }
+
+  .case-card--feature .case-card__media {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .case-card--feature .case-card__body {
+    padding: var(--space-8) var(--space-8) var(--space-8) 0;
+  }
+}
+
+
+/* ==========================================================================
+   5. About blocks
+   A subhead, a paragraph, then a photo grid (1 large over 2 small).
+   Blocks after the first get a hairline divider above them.
+   ========================================================================== */
+
+.about-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+}
+
+.about-block + .about-block {
+  border-top: 1px solid var(--color-divider);
+}
+
+.about-block__text {
+  color: var(--color-text-body);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.photo-grid__item {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  background-color: var(--color-placeholder);
+}
+
+.photo-grid__item--large {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.photo-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .about-block {
+    gap: var(--space-6);
+    padding-block: var(--space-12);
+  }
+
+  .photo-grid {
+    gap: var(--space-5);
+  }
+}
+
+
+/* ==========================================================================
+   6. Experience items
+   Title line: "Role @ Company | dates", then a short description.
+   Wrap a run of them in .exp-list.
+   ========================================================================== */
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.exp-item__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-title);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+}
+
+.exp-item__dates {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.exp-item__desc {
+  margin-top: var(--space-2);
+  color: var(--color-text-body);
+  font-size: var(--text-meta);
+  line-height: var(--leading-body);
+}
+
+@media (min-width: 1024px) {
+  .exp-list {
+    gap: var(--space-8);
+  }
+
+  .exp-item__desc {
+    font-weight: var(--weight-medium);  /* Figma: meta is medium on desktop */
+  }
+}

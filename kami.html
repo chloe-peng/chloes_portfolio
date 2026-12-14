@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kami Mobile Ordering Case Study</title>
+  <meta name="description" content="Building a working mobile ordering web app for Kami Food Truck, from menu to receipt, in PHP and MySQL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/case-study.css">
+  <style>
+    /* Kami brand: page-level overrides so the shared template (and Bloom) stay unchanged */
+    :root {
+      --accent: #D72F19;
+      --accent-soft: #F1E7DB;
+      --kami-navy: #1D152C;
+      --kami-yellow: #FEBF43;
+    }
+    .hero { background: linear-gradient(120deg, #E9573C 0%, #D72F19 50%, #B3220F 100%); }
+    .hero h1 { text-shadow: 0 2px 12px rgba(60, 10, 0, .3); }
+    @media (min-width: 901px) { .hero__image { bottom: -40px; height: 100%; } }
+    @media (max-width: 640px) {
+      .hero__image { height: 46%; top: 18px; }
+      .hero__text { bottom: 20px; }
+    }
+    .media--brand { background: var(--accent-soft); padding: 0; }
+    .media--brand img { border-radius: var(--radius); }
+    @media (max-width: 640px) {
+      .media--brand { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .media--brand img { width: 860px; max-width: none; }
+    }
+
+    .compare { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: start; max-width: 900px; margin: 0 auto; }
+    .compare .wide img { width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(17, 17, 17, .10); background: var(--white); }
+    .compare figcaption { text-align: center; }
+    .compare figcaption b { display: block; color: var(--ink); font-size: 14.5px; }
+    .compare .screen { max-width: 260px; justify-self: center; width: 100%; }
+
+    .round-stat { display: block; color: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 4px; }
+    .swipe-hint { display: none; }
+    @media (max-width: 640px) { .swipe-hint { display: inline; } }
+    .deliverables { margin: 0; padding-left: 1.2em; max-width: var(--read-max); }
+    .deliverables li { margin-bottom: 6px; }
+
+    @media (max-width: 640px) {
+      .compare { grid-template-columns: 1fr; gap: 20px; }
+      .compare .screen { max-width: 220px; }
+      .round-stat { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Chloe Peng, home"><img src="images/bloom/logo.webp" alt=""></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="resume.html">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Kami Mobile Ordering">
+    <img class="hero__image" src="images/kami/hero-phones.webp" alt="Three Kami app screens: customising a Bibimbap, the bag, and the order confirmation with receipt">
+    <div class="hero__text">
+      <ul class="tags">
+        <li>E2E Development</li>
+        <li>Database Integration</li>
+        <li>Client work</li>
+      </ul>
+      <h1>Bringing the food truck experience online</h1>
+    </div>
+  </section>
+
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Full-stack developer · Data architect · Project manager (dev)</dd></div>
+    <div><dt>Team</dt><dd>4: 2 developers, 2 designers</dd></div>
+    <div><dt>Timeline</dt><dd>11 weeks · Jan – Mar 2026</dd></div>
+    <div><dt>Client</dt><dd>Kami Food Truck</dd></div>
+    <div><dt>Tools</dt><dd>PHP, MySQL, phpMyAdmin, JavaScript, HTML/CSS, Figma, Microsoft Teams</dd></div>
+  </dl>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sections">
+      <button class="sidebar__toggle" type="button" aria-label="Collapse sections" aria-expanded="true">‹</button>
+      <span class="label">Sections</span>
+      <ul class="toc">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#planning">Planning</a></li>
+        <li><a href="#flow">Order flow</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ul>
+      <div class="progress">
+        <div class="progress__bar"><div class="progress__fill"></div></div>
+        <div class="progress__count">1 / 8</div>
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <!-- 01 OVERVIEW -->
+      <section class="section" id="overview">
+        <span class="eyebrow">01 — Overview</span>
+        <h2>How might we turn Kami's Figma prototype into a working ordering system, from menu to receipt?</h2>
+        <span class="chip">Full-stack · team of 4 · 11 weeks</span>
+        <div class="body">
+          <p>Kami is a Korean food truck loved by the Drexel community, with no way to order ahead. Over 11 weeks, our team of four turned a Figma prototype into a working mobile ordering web app. I built the ordering pipeline end to end, from item customisation and the session cart through checkout, database storage and the receipt, in PHP and MySQL. I also ran the development side as co-project manager.</p>
+        </div>
+
+        <ul class="stats stats--accent">
+          <li><b>3</b>versions of the ordering system</li>
+          <li><b>5</b>database tables</li>
+          <li><b>11</b>weeks from kickoff to final presentation</li>
+        </ul>
+
+        <figure class="media media--pad">
+          <div class="screens">
+            <figure class="screen">
+              <video src="images/kami/build-order.mp4" poster="images/kami/build-order-poster.webp" data-autoplay-on-view controls muted loop playsinline preload="metadata" aria-label="Choosing a Bibimbap, adding Extra Meat and a side, then adding it to the bag"></video>
+              <figcaption><b>Building an order</b>Add-ons and sides on one page</figcaption>
+            </figure>
+            <figure class="screen">
+              <video src="images/kami/edit-bag.mp4" poster="images/kami/edit-bag-poster.webp" controls muted loop playsinline preload="metadata" aria-label="Removing Fried Rice Cakes from the bag while the Bibimbap stays"></video>
+              <figcaption><b>Editing the bag</b>Change your mind before paying</figcaption>
+            </figure>
+            <figure class="screen">
+              <video src="images/kami/checkout.mp4" poster="images/kami/checkout-poster.webp" controls muted loop playsinline preload="metadata" aria-label="Choosing a pickup time and payment, placing the order and seeing the receipt"></video>
+              <figcaption><b>Checking out</b>Pickup time, payment, receipt</figcaption>
+            </figure>
+          </div>
+        </figure>
+
+        <div class="cards">
+          <div class="card"><span class="label">Data architecture</span><p>Designed the schema and consolidated it into 5 tables: orders, order items, menu items, add-ons and sessions.</p></div>
+          <div class="card"><span class="label">Back end</span><p>Built the cart, checkout and receipt logic in PHP, so every order is saved to MySQL.</p></div>
+          <div class="card"><span class="label">Front end</span><p>Gave every menu item a database ID and wired each menu card to its item, so names, prices, photos and options always show correctly. Built the item page's live price total in JavaScript and matched each page to the design handoff.</p></div>
+          <div class="card"><span class="label">Project management</span><p>Split work into dev and design tracks with my co-PM, and tracked tasks and deadlines in Microsoft Teams.</p></div>
+        </div>
+      </section>
+
+      <!-- 02 PROBLEM -->
+      <section class="section" id="problem">
+        <span class="eyebrow">02 — Problem</span>
+        <h2>Lunch between classes meant waiting in line at the window.</h2>
+        <span class="chip">0 ways to order ahead before this project</span>
+        <div class="body">
+          <p>Like most food trucks, Kami had no digital ordering. Every customisation, payment and question happened at the window, which makes peak hours hard to handle. For students fitting lunch between classes, there was no way to order ahead and just pick up.</p>
+        </div>
+        <p class="hmw"><span>How might we</span>let customers customise, pay for and schedule a pickup on their phone, with every order reaching Kami accurately?</p>
+      </section>
+
+      <!-- 03 PLANNING -->
+      <section class="section" id="planning">
+        <span class="eyebrow">03 — Planning</span>
+        <h2>The database was ready before the designs were.</h2>
+        <span class="chip">5 tables · ready before design handoff</span>
+        <div class="body">
+          <p>While the designers tested the prototype, I mapped out how menu items relate to each other and how an order moves from selection to receipt. When the high-fidelity designs arrived, the data structure was already in place to build on.</p>
+        </div>
+
+        <ol class="insights">
+          <li>
+            <h3><span>01</span>Every dish, side and drink lives in one menu table.</h3>
+            <p class="arrow">Each line of an order points back to it with a single ID. Add-ons sit in their own table, linked to their dish.</p>
+          </li>
+          <li>
+            <h3><span>02</span>An order is an entrée plus everything that comes with it.</h3>
+            <p class="arrow">One table stores the order (totals, tip, pickup time), and another stores each line of the receipt.</p>
+          </li>
+          <li>
+            <h3><span>03</span>Customers change their minds before they pay.</h3>
+            <p class="arrow">The cart is kept in the session, so unfinished orders never reach the database.</p>
+          </li>
+          <li>
+            <h3><span>04</span>Receipts should show what the customer paid.</h3>
+            <p class="arrow">Each line saves its name and price at checkout, so old receipts stay correct if the menu changes.</p>
+          </li>
+        </ol>
+
+        <figure class="media media--brand">
+          <img src="images/kami/kami-data-model.webp" alt="Data model. Menu items and add-on items each feed lines in kami_order_items, tagged entree, addon, side or drink. Order 24's four lines (Bibimbap, Extra Meat, Fried Rice Cakes, Water) all point to one row in kami_orders with subtotal 21.00, tax 1.68, tip 2.00, total 24.68 and pickup at 11:20am." loading="lazy">
+        </figure>
+        <p class="caption">Order #24 traced through the database: four receipt lines, each copied from the menu at checkout, all pointing back to one order.<span class="swipe-hint"> Swipe to see the full diagram.</span></p>
+      </section>
+
+      <!-- 04 ORDER FLOW -->
+      <section class="section" id="flow">
+        <span class="eyebrow">04 — Order flow</span>
+        <h2>Customers can change their minds right up until they pay.</h2>
+        <span class="chip">5 screens · saved once, at payment</span>
+        <div class="body">
+          <p>Until they pay, the order lives in a session cart that follows them from page to page, so they can change quantities or remove a side freely. Payment is the only moment it's saved, and the receipt is printed from that saved order.</p>
+        </div>
+
+        <figure class="media media--brand">
+          <img src="images/kami/kami-order-flow.svg" alt="Swimlane across five screens: Menu, Item page, Bag, Payment, Receipt. The customer lane shows each action. The session cart is updated on the item page and bag, and read at payment. The database is read for the menu and add-ons, written once at payment to kami_orders and kami_order_items, and read for the receipt." loading="lazy">
+        </figure>
+        <p class="caption">Steps 1–3 read the menu but only change the session. Orders are written once, at payment.<span class="swipe-hint"> Swipe to see the full diagram.</span></p>
+      </section>
+
+      <!-- 05 DECISIONS -->
+      <section class="section" id="decisions">
+        <span class="eyebrow">05 — Decisions</span>
+        <h2>Making it feel like a real app meant rebuilding the cart.</h2>
+        <span class="chip">3 versions · 2 key changes</span>
+        <div class="body">
+          <p>My first version was a simple form. My second saved each item to the database as soon as it was added to the cart. Neither let customers change their mind, so I made two changes.</p>
+        </div>
+
+        <div class="decision">
+          <span class="num">DECISION 01</span>
+          <h3>Keep the cart in the session</h3>
+          <div class="body">
+            <p><strong>Problem:</strong> Tapping "Add to cart" saved the item to the database right away, so changing your mind meant changing a saved order.</p>
+            <p><strong>Change:</strong> The cart now stays in the session until checkout. It's still there as customers move between pages, and each item's price is looked up by its ID.</p>
+            <p><strong>After:</strong> Customers can add, edit and remove items freely. Only the final order gets saved.</p>
+          </div>
+          <figure class="media media--pad">
+            <div class="compare">
+              <figure class="wide">
+                <img src="images/kami/v1-form.webp" alt="First version: a single web form listing Bibimbap and Bulgogi, each with a checkbox and add-on checkboxes" loading="lazy">
+                <figcaption><b>Before</b>A one-page form</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/kami/bag-before.webp" alt="Final bag screen with Bibimbap plus Extra Meat, Fried Rice Cakes and two Jae Yook Bokeum, each with quantity controls and a remove link" loading="lazy">
+                <figcaption><b>After</b>A bag customers can edit</figcaption>
+              </figure>
+            </div>
+          </figure>
+          <p class="caption">From a one-page form to a bag customers can edit.</p>
+        </div>
+
+        <div class="decision">
+          <span class="num">DECISION 02</span>
+          <h3>Give sides and drinks their own quantity</h3>
+          <div class="body">
+            <p><strong>Problem:</strong> Sides and drinks shared the quantity of the entrée they were ordered with. You couldn't order one Bibimbap with two Fried Rice Cakes.</p>
+            <p><strong>Change:</strong> Each side and drink now keeps its own quantity in the cart.</p>
+            <p><strong>After:</strong> Customers can change or remove a side without touching the entrée.</p>
+          </div>
+          <figure class="media media--pad">
+            <div class="screens screens--2">
+              <figure class="screen">
+                <img src="images/kami/bag-remove.webp" alt="Bag with a pop-up asking to remove Fried Rice Cakes from the bag" loading="lazy">
+                <figcaption><b>Remove the side</b>Fried Rice Cakes only</figcaption>
+              </figure>
+              <figure class="screen">
+                <img src="images/kami/bag-after.webp" alt="Bag after removal: Bibimbap with Extra Meat and two Jae Yook Bokeum, total of 3 items" loading="lazy">
+                <figcaption><b>The entrée stays</b>Bibimbap is still in the bag</figcaption>
+              </figure>
+            </div>
+          </figure>
+          <p class="caption">Fried Rice Cakes is removed. The Bibimbap stays.</p>
+        </div>
+      </section>
+
+      <!-- 06 TESTING -->
+      <section class="section" id="testing">
+        <span class="eyebrow">06 — Testing</span>
+        <h2>Testers found the ordering flow easy to use.</h2>
+        <span class="chip">11 test sessions across 2 rounds</span>
+        <div class="body">
+          <p>We tested twice: first an HTML/CSS version of the prototype, then the live website. Both rounds rated the experience highly, and most comments were small visual fixes.</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span class="label">Round 1 · 7 testers · HTML/CSS prototype</span>
+            <span class="round-stat">4.7 / 5</span>
+            <p>for overall experience of the prototype. 5 of 7 testers gave it a 5.</p>
+          </div>
+          <div class="card">
+            <span class="label">Round 2 · 4 testers · Live website</span>
+            <span class="round-stat">4.5 / 5</span>
+            <p>for completing a full order. 2 of 4 testers gave it a 5.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 IMPACT -->
+      <section class="section" id="impact">
+        <span class="eyebrow">07 — Impact</span>
+        <h2>We delivered a working app that takes an order from menu to receipt.</h2>
+        <span class="chip">Live on the web · presented to the class</span>
+
+        <ul class="stats stats--accent">
+          <li><b>5</b>screens, from menu to receipt</li>
+          <li><b>5</b>database tables</li>
+          <li><b>4.5 / 5</b>for completing a full order on the live site</li>
+        </ul>
+        <p class="caption">Rating from round 2 of testing, on the live website (4 testers).</p>
+
+        <h3 class="subhead">Deliverables</h3>
+        <ul class="deliverables">
+          <li>A live mobile web app</li>
+          <li>A MySQL database behind every order</li>
+          <li>A demo video of the full ordering flow</li>
+          <li>A final presentation to the class</li>
+        </ul>
+      </section>
+
+      <!-- 08 REFLECTION -->
+      <section class="section" id="reflection">
+        <span class="eyebrow">08 — Reflection</span>
+        <h2>What I learned</h2>
+        <span class="chip">3 lessons I'm keeping</span>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Rebuilding is part of building.</h3>
+            <p>Rebuilding the cart mid-project felt like a step back, but it's what made the app work like a real one. I learned to treat an early version as a test, not something to protect.</p>
+          </div>
+          <div class="card">
+            <h3>Break it down before writing code.</h3>
+            <p>The hardest problems, like giving sides their own quantity, got easier once I split them into smaller parts. Now I plan the pieces first and code second.</p>
+          </div>
+          <div class="card">
+            <h3>Clear roles make a team faster.</h3>
+            <p>Splitting the team into development and design tracks let both sides work at the same time. When the designs arrived, we already had something to build them on.</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">If we had more time</h3>
+        <ol class="more-time">
+          <li>Add user accounts, so customers can see past orders and reorder.</li>
+          <li>Build admin tools so Kami's staff can see and manage incoming orders.</li>
+          <li>Connect a real payment processor instead of the simulated checkout.</li>
+          <li>Test the live site with more people, since round 2 had only 4 testers.</li>
+        </ol>
+      </section>
+
+      <section class="end" aria-label="End of case study">
+        <span class="label">Case study complete</span>
+        <h2>Thanks for reading.</h2>
+        <div class="buttons">
+          <a class="btn btn--ghost" href="https://digmstudents.westphal.drexel.edu/~cp3282/2601-idm216-Kami/" target="_blank" rel="noopener">View the live site ↗</a>
+          <a class="btn btn--dark" href="index.html#work">View more work →</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="js/case-study.js"></script>
+</body>
+</html>

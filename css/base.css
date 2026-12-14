@@ -1,0 +1,209 @@
+/* ==========================================================================
+   base.css: reset, fonts and default element styles
+   Load order in every page's <head>:
+     <link rel="stylesheet" href="css/tokens.css">
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/components.css">
+     <link rel="stylesheet" href="css/[page].css">
+   Only element selectors live here (no classes). Layout and components go elsewhere.
+   ========================================================================== */
+
+/* ---------- Fonts ----------
+   .woff2 files, subset to Latin (Dec 14, 2026: 2.8 MB of .ttf down to ~210 KB).
+   Satoshi, Manrope and Noto Serif are variable fonts: one file covers every weight.
+   The original .ttf files can stay in /fonts as source copies; pages only load the .woff2. */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;     /* show fallback text right away, swap when loaded */
+}
+
+@font-face {
+  font-family: "Relationship of Melodrame";  /* check the licence allows web use before launch */
+  src: url("../fonts/RelationshipOfMelodrame.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif";  /* fallback serif */
+  src: url("../fonts/NotoSerif.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/Manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;   /* stop iOS enlarging text in landscape */
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height-lg);  /* anchor links don't hide under the fixed header */
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;  /* add role="list" to lists used for nav/chips; keeps screen-reader list semantics */
+}
+
+/* ---------- Page defaults ---------- */
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Headings ----------
+   Tags follow document structure; size follows role.
+   h1 = page title (one per page), h2 = section title, h3 = subhead, h4 = card/job title.
+   If a heading needs a different look, use a class in components.css, not a different tag. */
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  text-wrap: balance;  /* evens out line lengths on wrapped headings */
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+}
+
+h3 {
+  font-size: var(--text-subhead);
+}
+
+h4 {
+  font-size: var(--text-title);
+}
+
+p {
+  max-width: 70ch;    /* keeps long paragraphs at a readable line length */
+  text-wrap: pretty;  /* avoids a single word on the last line */
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+
+em {
+  font-style: italic;
+}
+
+/* ---------- Links ---------- */
+
+a {
+  color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* ---------- Focus (keyboard users) ----------
+   Never remove outlines without a replacement. This shows only for keyboard focus, not mouse clicks. */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Utilities ---------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.visually-hidden {  /* hide text visually but keep it for screen readers (e.g. "Menu" on the hamburger) */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

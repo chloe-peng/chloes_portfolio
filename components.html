@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components | Chloe Peng</title>
+  <meta name="robots" content="noindex">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preload" href="fonts/Satoshi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Styles for this test page only (labels, swatches). Not used on real pages. -->
+  <style>
+    .sg-section { padding-block: var(--space-12); }
+    .sg-section + .sg-section { border-top: 1px dashed var(--color-divider); }
+    .sg-label {
+      margin-bottom: var(--space-6);
+      color: var(--color-text-muted);
+      font-size: var(--text-meta);
+      font-weight: var(--weight-medium);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .sg-label code { text-transform: none; letter-spacing: 0; }
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4); }
+    .sg-swatch { border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface); font-size: var(--text-meta); }
+    .sg-swatch span { display: block; height: 64px; }
+    .sg-swatch p { padding: var(--space-2) var(--space-3); line-height: 1.3; }
+    .sg-type > * + * { margin-top: var(--space-4); }
+    .sg-type .intro { font-size: var(--text-intro); font-weight: var(--weight-medium); }
+    .sg-width {
+      position: fixed; right: var(--space-3); bottom: var(--space-3); z-index: 200;
+      padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+      background: var(--color-text); color: var(--color-bg);
+      font: var(--weight-medium) 0.8125rem/1.4 var(--font-sans);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER (copy into every page) =====================
+       Set aria-current="page" on the link for the page you're on.
+       About is marked current here just to preview the active style. -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__logo" href="index.html">
+        <img src="images/logo-136.webp" alt="Chloe Peng, home" width="34" height="34">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="index.html#work">Work</a></li>
+          <li><a class="site-nav__link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="site-nav__link" href="resume.html">Resume</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END HEADER =================== -->
+
+  <main class="container">
+
+    <section class="sg-section">
+      <h1>Components</h1>
+      <p class="sg-type" style="margin-top: var(--space-4)">Test page for the shared pieces. Check it at 390, 768 and 1440 wide (badge in the bottom-right corner shows the current width).</p>
+    </section>
+
+    <!-- Colors -->
+    <section class="sg-section" aria-labelledby="sg-colors">
+      <p class="sg-label" id="sg-colors">Colors</p>
+      <div class="sg-swatches">
+        <div class="sg-swatch"><span style="background:var(--color-bg);box-shadow:inset 0 0 0 1px var(--color-divider)"></span><p>bg<br>#F4F1EA</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-surface);box-shadow:inset 0 0 0 1px var(--color-divider)"></span><p>surface<br>#FFFFFF</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-text)"></span><p>text<br>#000000</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-text-body)"></span><p>text-body<br>#4C4841</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-text-muted)"></span><p>text-muted<br>#6B6B6B</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-primary)"></span><p>primary<br>#3D56D9</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-footer)"></span><p>footer<br>#2876AE</p></div>
+        <div class="sg-swatch"><span style="background:var(--color-divider)"></span><p>divider<br>#B7B2A5</p></div>
+      </div>
+    </section>
+
+    <!-- Type -->
+    <section class="sg-section sg-type" aria-labelledby="sg-type">
+      <p class="sg-label" id="sg-type">Type</p>
+      <p style="font:var(--weight-regular) var(--text-display)/var(--leading-display) var(--font-serif)">Hi, I'm Chloe!</p>
+      <p style="font:var(--weight-regular) var(--text-section)/var(--leading-display) var(--font-serif)">My Work</p>
+      <p style="font:var(--weight-bold) var(--text-subhead)/var(--leading-heading) var(--font-sans)">Why design?</p>
+      <p style="font:var(--weight-bold) var(--text-title)/var(--leading-heading) var(--font-sans)">Project title</p>
+      <p class="intro">I turn business goals into flows people understand.</p>
+      <p>Body: paragraphs and contact links. The quick brown fox jumps over the lazy dog, then makes a pot of tea.</p>
+      <p style="font-size:var(--text-meta);color:var(--color-text-muted)">Meta: experience lines and job descriptions.</p>
+    </section>
+
+    <!-- Chips -->
+    <section class="sg-section" aria-labelledby="sg-chips">
+      <p class="sg-label" id="sg-chips">Chips <code>.chip-list / .chip</code></p>
+      <ul class="chip-list" role="list">
+        <li class="chip">UX Design</li>
+        <li class="chip">Product Strategy</li>
+        <li class="chip">Front-end</li>
+        <li class="chip">Mobile App</li>
+      </ul>
+    </section>
+
+    <!-- Case-study cards (sample copy; real copy comes in Phase 4) -->
+    <section class="sg-section" aria-labelledby="sg-cards">
+      <p class="sg-label" id="sg-cards">Case-study cards <code>.case-grid / .case-card / .case-card--feature</code></p>
+      <div class="case-grid">
+
+        <article class="case-card case-card--feature">
+          <div class="case-card__media">
+            <img src="images/bloom/hero-phones.webp" alt="Bloom Social app screens on two phones" loading="lazy">
+          </div>
+          <div class="case-card__body">
+            <ul class="chip-list" role="list">
+              <li class="chip">UX Design</li>
+              <li class="chip">Mobile App</li>
+            </ul>
+            <h3 class="case-card__title"><a href="bloom-social.html">Bloom Social</a></h3>
+            <p class="case-card__text">Designing the Now and Create tabs for a community events app, as one of seven designers on a 16-week Develop for Good project.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__media">
+            <img src="images/kami/hero-phones.webp" alt="Kami food truck ordering app on two phones" loading="lazy">
+          </div>
+          <div class="case-card__body">
+            <ul class="chip-list" role="list">
+              <li class="chip">Full-stack</li>
+              <li class="chip">Web App</li>
+            </ul>
+            <h3 class="case-card__title"><a href="kami.html">Kami</a></h3>
+            <p class="case-card__text">A mobile ordering web app for a Korean food truck, built in PHP and MySQL.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__media"></div>
+          <div class="case-card__body">
+            <ul class="chip-list" role="list">
+              <li class="chip">Role</li>
+            </ul>
+            <h3 class="case-card__title"><a href="#">Project title</a></h3>
+            <p class="case-card__text">Placeholder card with no image yet, so the grey media block shows.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- About blocks -->
+    <section class="sg-section" aria-labelledby="sg-about">
+      <p class="sg-label" id="sg-about">About blocks <code>.about-block / .photo-grid</code></p>
+
+      <section class="about-block">
+        <h3>Why design?</h3>
+        <p class="about-block__text">Placeholder paragraph. This is where a short story about how you got into design goes, two or three sentences long so you can see how the text wraps above the photos.</p>
+        <div class="photo-grid">
+          <div class="photo-grid__item photo-grid__item--large"></div>
+          <div class="photo-grid__item"></div>
+          <div class="photo-grid__item"></div>
+        </div>
+      </section>
+
+      <section class="about-block">
+        <h3>A Community Builder</h3>
+        <p class="about-block__text">Second block, to show the hairline divider between sections.</p>
+        <div class="photo-grid">
+          <div class="photo-grid__item photo-grid__item--large"></div>
+          <div class="photo-grid__item"></div>
+          <div class="photo-grid__item"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Experience -->
+    <section class="sg-section" aria-labelledby="sg-exp">
+      <p class="sg-label" id="sg-exp">Experience items <code>.exp-list / .exp-item</code></p>
+      <h3 style="margin-bottom: var(--space-6)">Past Experiences</h3>
+      <div class="exp-list">
+        <article class="exp-item">
+          <h4 class="exp-item__title">UX Design Intern @ URBN <span class="exp-item__dates">| Dates</span></h4>
+          <p class="exp-item__desc">Placeholder description of the role, one or two lines long.</p>
+        </article>
+        <article class="exp-item">
+          <h4 class="exp-item__title">UX Designer @ Develop for Good <span class="exp-item__dates">| May – Aug 2025</span></h4>
+          <p class="exp-item__desc">Placeholder description of the role, one or two lines long.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER (copy into every page) =====================
+       TODO: put your real email and LinkedIn URL in the first two links. -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+
+      <div class="site-footer__contact">
+        <h2 class="site-footer__label">Links/Contact</h2>
+        <ul class="contact-links" role="list">
+          <li>
+            <a class="contact-link" href="mailto:chloe.pengg@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+              <span>Email</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://www.linkedin.com/in/chloepeng0/">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-link" href="https://github.com/chloe-peng">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="site-footer__tea">
+        <img class="site-footer__teapot" src="images/teapot.svg" alt="" width="160" height="128">
+        <p class="site-footer__title">Let's Have Tea</p>
+      </div>
+
+    </div>
+  </footer>
+  <!-- =================== END FOOTER =================== -->
+
+  <div class="sg-width" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var badge = document.querySelector(".sg-width");
+      function show() { badge.textContent = window.innerWidth + "px"; }
+      show();
+      window.addEventListener("resize", show);
+    })();
+  </script>
+</body>
+</html>

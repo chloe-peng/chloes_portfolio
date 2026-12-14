@@ -1,0 +1,94 @@
+/* ==========================================================================
+   tokens.css: Chloe Peng portfolio design tokens
+   Source: Figma file "portfolio", page "final" (Home + About, desktop 1440 / mobile 393)
+   Pulled Dec 14, 2026.
+
+   How sizes work: mobile-first, fluid. Each type size is a clamp() that sits at
+   the mobile value at a 390px viewport and grows smoothly to the desktop value
+   at 1440px, so tablet widths get sensible in-between sizes with no extra
+   breakpoints. The comment next to each one shows "mobile → desktop" in px.
+   Sizes are in rem so they respect the visitor's browser font-size setting.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-bg:           #F4F1EA; /* cream page background */
+  --color-surface:      #FFFFFF; /* case-study cards */
+  --color-placeholder:  #D9D9D9; /* image placeholders, remove when real images are in */
+  --color-text:         #000000; /* headings + most text */
+  --color-text-body:    #4C4841; /* long paragraphs (About page) */
+  --color-text-muted:   #6B6B6B; /* experience lines under hero. Figma uses #909090,
+                                    which is 2.8:1 on cream and fails WCAG AA.
+                                    #6B6B6B passes (4.7:1). */
+  --color-primary:      #3D56D9; /* brand blue: chips, links, nav, icons */
+  --color-footer:       #2876AE; /* footer background (white text = 4.9:1, passes) */
+  --color-on-footer:    #FFFFFF;
+  --color-divider:      #B7B2A5; /* hairlines between About sections (decorative only) */
+  --color-dark:         #434343; /* dark grey from variables, used on a few icons */
+  --color-slate:        #3A526E; /* from variables, not used on Home/About yet */
+
+  /* ---------- Font families ---------- */
+  --font-serif: "Relationship of Melodrame", "Noto Serif", Georgia, serif; /* display headings */
+  --font-sans:  "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; /* everything else */
+  --font-ui:    "Manrope", var(--font-sans); /* desktop nav links + desktop chips */
+
+  /* ---------- Font weights ---------- */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  /* ---------- Type scale (mobile → desktop) ---------- */
+  --text-display:  clamp(3rem, 1.7929rem + 4.9524vw, 6.25rem);    /* 48 → 100  serif   "Hi, I'm Chloe!", "About me" */
+  --text-section:  clamp(2.5rem, 1.5714rem + 3.8095vw, 5rem);      /* 40 → 80   serif   "My Work", "What is Chloe being?" */
+  --text-footer:   clamp(2.5rem, 1.3393rem + 4.7619vw, 5.625rem);  /* 40 → 90   serif   "Let's Have Tea" */
+  --text-subhead:  clamp(1.5rem, 1.2214rem + 1.1429vw, 2.25rem);   /* 24 → 36   bold    "Why design?", "A Community Builder" */
+  --text-title:    clamp(1.25rem, 1.0179rem + 0.9524vw, 1.875rem); /* 20 → 30   bold    project names, job titles */
+  --text-intro:    clamp(1.125rem, 0.7071rem + 1.7143vw, 2.25rem); /* 18 → 36   medium→regular  hero tagline, About intro */
+  --text-lead:     clamp(1.125rem, 0.9857rem + 0.5714vw, 1.5rem);  /* 18 → 24   medium  "Links/Contact" */
+  --text-body:     clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);    /* 16 → 18   regular paragraphs, contact links */
+  --text-meta:     clamp(0.875rem, 0.7357rem + 0.5714vw, 1.25rem); /* 14 → 20   regular→medium  experience lines, job descriptions */
+  --text-chip:     clamp(0.75rem, 0.6571rem + 0.3810vw, 1rem);     /* 12 → 16   medium  role chips */
+  --text-nav:      1.125rem;                                       /* 18        desktop nav (mobile uses a menu icon) */
+
+  /* ---------- Line heights ---------- */
+  --leading-display: 1.1;  /* serif display text (Figma "auto") */
+  --leading-heading: 1.2;  /* subhead + title */
+  --leading-body:    1.5;  /* paragraphs, meta text */
+  --leading-tight:   1;    /* hero tagline on desktop (36/36 in Figma) */
+
+  /* ---------- Spacing (4px base, from your Figma variables) ---------- */
+  --space-1:  0.25rem;  /*   4  xxs */
+  --space-2:  0.5rem;   /*   8  extra-small */
+  --space-3:  0.75rem;  /*  12  small */
+  --space-4:  1rem;     /*  16 */
+  --space-5:  1.25rem;  /*  20 */
+  --space-6:  1.5rem;   /*  24  standard */
+  --space-8:  2rem;     /*  32  large */
+  --space-12: 3rem;     /*  48 */
+  --space-16: 4rem;     /*  64  gap inside large case-study card */
+  --space-30: 7.5rem;   /* 120  footer column gap */
+
+  /* ---------- Layout ---------- */
+  --container-max:    1120px;                                  /* content width at 1440 (Figma: 1115) */
+  --page-gutter:      clamp(1.5rem, -1.6569rem + 12.9524vw, 10rem); /* 24 → 160 side padding */
+  --header-height-sm: 50px;
+  --header-height-lg: 70px;
+
+  /* ---------- Radii ---------- */
+  --radius-card: 15px;    /* desktop cards; mobile card corners came out 8.25 from scaling, 15 reads fine at 345 wide too */
+  --radius-pill: 9999px;  /* chips, nav pills (Figma: 50) */
+
+  /* ---------- Chip padding ---------- */
+  --chip-pad-y: var(--space-1);  /* 4 mobile, see breakpoint below */
+  --chip-pad-x: var(--space-3);  /* 12 mobile */
+
+  /* ---------- Breakpoints (for reference; CSS variables can't be used inside @media) ----------
+     sm 390   md 768   lg 1024   xl 1440                                                         */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --chip-pad-y: 0.4rem;        /* ~6.5 */
+    --chip-pad-x: var(--space-5); /* 20 */
+  }
+}
