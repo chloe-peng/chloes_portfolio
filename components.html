@@ -8,6 +8,7 @@
 
   <script>document.documentElement.classList.add("js");</script>
   <link rel="preload" href="fonts/Satoshi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -60,6 +61,7 @@
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="index.html#work">Work</a></li>
           <li><a class="site-nav__link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="site-nav__link" href="#contact">Contact</a></li>
           <li><a class="site-nav__link" href="resume.html">Resume</a></li>
         </ul>
       </nav>
@@ -161,25 +163,105 @@
 
     <!-- About blocks -->
     <section class="sg-section" aria-labelledby="sg-about">
-      <p class="sg-label" id="sg-about">About blocks <code>.about-block / .photo-grid</code></p>
+      <p class="sg-label" id="sg-about">About blocks <code>.about-block / .carousel</code></p>
 
       <section class="about-block">
         <h3>Why design?</h3>
-        <p class="about-block__text">Placeholder paragraph. This is where a short story about how you got into design goes, two or three sentences long so you can see how the text wraps above the photos.</p>
-        <div class="photo-grid">
-          <div class="photo-grid__item photo-grid__item--large"></div>
-          <div class="photo-grid__item"></div>
-          <div class="photo-grid__item"></div>
+        <p class="about-block__text">Placeholder paragraph. This is where a short story about how you got into design goes, two or three sentences long so you can see how the text wraps above the photos. Swipe the photos on a phone, or use the arrow buttons.</p>
+        <div class="carousel">
+          <ul class="carousel__track" role="list" tabindex="0" aria-label="Why design? photos">
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Caption goes here</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Caption goes here</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Caption goes here</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Caption goes here</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Caption goes here</figcaption>
+              </figure>
+            </li>
+          </ul>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel__btn" type="button" data-carousel-next aria-label="Next photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </section>
 
       <section class="about-block">
         <h3>A Community Builder</h3>
         <p class="about-block__text">Second block, to show the hairline divider between sections.</p>
-        <div class="photo-grid">
-          <div class="photo-grid__item photo-grid__item--large"></div>
-          <div class="photo-grid__item"></div>
-          <div class="photo-grid__item"></div>
+        <div class="carousel">
+          <ul class="carousel__track" role="list" tabindex="0" aria-label="A Community Builder photos">
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/phillychi_conference_2.webp" alt="Philly Chi Conference w/ other students" loading="lazy">
+                <figcaption class="carousel__caption">Fellow student speakers @ PhillyChi</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/phillychi_conference.webp" alt="Picture with my presentation" loading="lazy">
+                <figcaption class="carousel__caption">Presenting my work @ PhillyChi's UX Conference</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/apex_dtf.webp" alt="Apex @ Din Tai Fung" loading="lazy">
+                <figcaption class="carousel__caption">Apex for Youth</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
+                <figcaption class="carousel__caption">Placeholder image</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/legacy.webp" alt="Legacy group picture" loading="lazy">
+                <figcaption class="carousel__caption">Dance Community</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/legacy_2.webp" alt="Legacy group picture" loading="lazy">
+                <figcaption class="carousel__caption">Dance Community</figcaption>
+              </figure>
+            </li>
+          </ul>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel__btn" type="button" data-carousel-next aria-label="Next photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </section>
     </section>
@@ -190,11 +272,11 @@
       <h3 style="margin-bottom: var(--space-6)">Past Experiences</h3>
       <div class="exp-list">
         <article class="exp-item">
-          <h4 class="exp-item__title">UX Design Intern @ URBN <span class="exp-item__dates">| Dates</span></h4>
+          <h4 class="exp-item__title">UX Design Co-op @ URBN | March – September 2026</h4>
           <p class="exp-item__desc">Placeholder description of the role, one or two lines long.</p>
         </article>
         <article class="exp-item">
-          <h4 class="exp-item__title">UX Designer @ Develop for Good <span class="exp-item__dates">| May – Aug 2025</span></h4>
+          <h4 class="exp-item__title">UX Designer @ nenos Inc. | May – August 2025</h4>
           <p class="exp-item__desc">Placeholder description of the role, one or two lines long.</p>
         </article>
       </div>
@@ -202,9 +284,8 @@
 
   </main>
 
-  <!-- ===================== FOOTER (copy into every page) =====================
-       TODO: put your real email and LinkedIn URL in the first two links. -->
-  <footer class="site-footer">
+  <!-- ===================== FOOTER (copy into every page) ===================== -->
+  <footer class="site-footer" id="contact">
     <div class="container site-footer__inner">
 
       <div class="site-footer__contact">
@@ -213,27 +294,28 @@
           <li>
             <a class="contact-link" href="mailto:chloe.pengg@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-              <span>Email</span>
+              <span>chloe.pengg@gmail.com</span>
             </a>
           </li>
           <li>
             <a class="contact-link" href="https://www.linkedin.com/in/chloepeng0/">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-              <span>LinkedIn</span>
+              <span>linkedin/chloepeng0</span>
             </a>
           </li>
           <li>
             <a class="contact-link" href="https://github.com/chloe-peng">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-              <span>GitHub</span>
+              <span>github/chloe-peng</span>
             </a>
           </li>
         </ul>
       </div>
 
       <div class="site-footer__tea">
-        <img class="site-footer__teapot" src="images/teapot.svg" alt="" width="160" height="128">
-        <p class="site-footer__title">Let's Have Tea</p>
+        <!-- TODO: export the teapot + drops group from Figma as SVG and save it over images/teapot.svg -->
+        <img class="site-footer__teapot" src="images/teapot.svg" alt="" width="210" height="100">
+        <p class="site-footer__title">Let’s Have Tea</p>
       </div>
 
     </div>

@@ -1,0 +1,41 @@
+/* ==========================================================================
+   fonts.css: @font-face for every page (case studies included)
+   Load first:  <link rel="stylesheet" href="css/fonts.css">
+   ========================================================================== */
+
+/* ---------- Fonts ----------
+   .woff2 files, subset to Latin (Dec 14, 2026: 2.8 MB of .ttf down to ~210 KB).
+   Satoshi, Manrope and Noto Serif are variable fonts: one file covers every weight.
+   The original .ttf files can stay in /fonts as source copies; pages only load the .woff2. */
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;     /* show fallback text right away, swap when loaded */
+}
+
+@font-face {
+  font-family: "Relationship of Melodrame";  /* check the licence allows web use before launch */
+  src: url("../fonts/RelationshipOfMelodrame.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif";  /* fallback serif */
+  src: url("../fonts/NotoSerif.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/Manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}

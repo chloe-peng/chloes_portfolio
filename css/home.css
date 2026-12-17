@@ -1,0 +1,54 @@
+/* ==========================================================================
+   home.css: index.html only (My Work header)
+   The hero is the shared .page-hero in components.css; cards, header and
+   footer are there too.
+   ========================================================================== */
+
+/* ---------- My Work ---------- */
+
+.work {
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.work__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);           /* 12 between "My Work" and the line under it */
+  margin-bottom: var(--space-6); /* 24 above the cards */
+}
+
+.work__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);           /* Figma: 22 */
+}
+
+.work__title-row h2 {
+  margin: 0;
+}
+
+.work__arrow {
+  flex-shrink: 0;
+  width: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);  /* 32 → 40 */
+  height: auto;
+}
+
+/* "I turn business goals…": intro size + medium on phones, 30 Bold on desktop (Figma special case) */
+.work__lead {
+  margin: 0;
+  max-width: none;
+  font-size: var(--text-intro);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+}
+
+@media (min-width: 1024px) {
+  .work {
+    padding-block: var(--space-16) var(--space-30);  /* ~88 under the hero, ~120 above the footer */
+  }
+
+  .work__lead {
+    font-size: var(--text-title);
+    font-weight: var(--weight-bold);
+  }
+}

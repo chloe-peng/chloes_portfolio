@@ -44,28 +44,10 @@ h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.2; }
 p { margin: 0 0 1em; }
 figure { margin: 0; }
 
-/* ---------- header ---------- */
-.site-header {
-  background: var(--cream);
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 64px 0 140px;
-}
-.site-header .logo img { width: 80px; height: 80px; }
-.nav { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; }
-.nav a {
-  display: inline-block;
-  padding: 3px 20px;
-  border: 1.5px solid var(--blue);
-  border-radius: 999px;
-  color: var(--blue);
-  text-decoration: none;
-  font-size: 18px;
-  transition: background .15s, color .15s;
-}
-.nav a:hover, .nav a:focus-visible { background: var(--blue); color: var(--white); }
+/* ---------- header ----------
+   The site header now comes from components.css (same as Home and About).
+   Its old rules were removed from here on Dec 16, 2026. */
+html { scroll-padding-top: var(--header-height-lg); }  /* section links don't hide under the sticky header */
 
 /* ---------- hero ---------- */
 .hero {
@@ -122,9 +104,9 @@ figure { margin: 0; }
 .layout { display: flex; align-items: flex-start; }
 .sidebar {
   position: sticky;
-  top: 0;
+  top: var(--header-height-sm);                 /* sits just under the sticky site header */
   flex: 0 0 var(--sidebar-w);
-  height: 100vh;
+  height: calc(100vh - var(--header-height-sm));
   background: var(--panel);
   padding: 14px 12px 24px;
   font-size: 13.5px;
@@ -205,14 +187,22 @@ figure { margin: 0; }
   margin-bottom: 10px;
 }
 .section h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.01em; max-width: 900px; }
+/* Case-study callout chip (left border, square). The pill-shaped .chip in
+   components.css has the same class name, so this rule resets everything that
+   one sets (border, radius, nowrap, font) to keep the original look. */
 .chip {
   display: inline-block;
   margin: 22px 0 26px;
   padding: 1px 0 1px 16px;
+  border: 0;
   border-left: 2px solid var(--blue);
+  border-radius: 0;
   color: var(--blue);
+  font-family: inherit;
   font-size: 14.5px;
   font-weight: 600;
+  line-height: inherit;
+  white-space: normal;
 }
 .body { max-width: var(--read-max); }
 .body strong { color: var(--ink); }
@@ -367,16 +357,21 @@ blockquote.quote cite { display: block; font-style: normal; font-size: 13.5px; c
 .btn--dark { background: var(--ink); color: var(--white); }
 .btn--ghost { color: var(--ink); }
 .btn:hover { opacity: .85; }
-.site-footer { background: #000; height: 56px; margin-top: 56px; }
+.site-footer { margin-top: 56px; }  /* the footer itself comes from components.css (same as Home and About) */
+/* this file sets its own --font-serif (DM Serif Display) for case-study headings,
+   so point the shared footer title back at the site's display serif */
+.site-footer__title { font-family: "Relationship of Melodrame", "Noto Serif", Georgia, serif; }
 
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
-  .site-header { padding: 0 32px; }
   .meta { padding: 28px 32px; }
   .hero__text { left: 32px; }
   .section { padding: 56px 40px 72px; }
+}
+@media (min-width: 1024px) {
+  .sidebar { top: var(--header-height-lg); height: calc(100vh - var(--header-height-lg)); }
 }
 @media (max-width: 900px) {
   .sidebar { display: none; }
@@ -386,10 +381,6 @@ blockquote.quote cite { display: block; font-style: normal; font-size: 13.5px; c
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
-  .site-header { height: 84px; padding: 0 16px; }
-  .site-header .logo img { width: 52px; height: 52px; }
-  .nav { gap: 6px; }
-  .nav a { font-size: 13px; padding: 3px 11px; }
   .hero { height: 440px; }
   .hero__image { height: 58%; right: 50%; transform: translateX(50%); top: 20px; }
   .hero__text { left: 16px; right: 16px; bottom: 24px; }

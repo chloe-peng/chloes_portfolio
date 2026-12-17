@@ -4,14 +4,45 @@
    layout, then @media (min-width: 768px) and (min-width: 1024px) add to it.
    Uses tokens only. See components.html for a live preview of everything.
 
+   Works on its own (without base.css) so the case-study pages can use the
+   same header: each component sets the few resets it needs.
+
    Contents
+   0. Layout helpers (.container, .visually-hidden)
    1. Header + nav (mobile menu is controlled by js/main.js)
    2. Footer
    3. Chips
    4. Case-study cards + grid
-   5. About blocks + photo grid
+   5. About blocks + photo carousel
    6. Experience items
+   7. Skip link
+   8. Page hero (60vh title + intro, Home and About)
+
+   ⇄ LAYOUT SWITCH labels: search "LAYOUT SWITCH" to find every place a layout
+   goes from one column to more. [L1]–[L4] are here, [L5] is in about.css.
+   Each one says what to check.
    ========================================================================== */
+
+
+/* ==========================================================================
+   0. Layout helpers
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.visually-hidden {  /* hide text visually but keep it for screen readers (e.g. "Menu" on the hamburger) */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 
 /* ==========================================================================
@@ -25,6 +56,15 @@
   top: 0;
   z-index: 100;
   background-color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+  box-sizing: border-box;
 }
 
 .site-header__inner {
@@ -41,6 +81,7 @@
 }
 
 .site-header__logo img {
+  display: block;
   width: 34px;
   height: 34px;
 }
@@ -49,6 +90,10 @@
 
 .nav-toggle {
   display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   align-items: center;
   justify-content: center;
   width: 44px;               /* 44px touch target, icon itself is 24 wide */
@@ -94,6 +139,9 @@
 .site-nav__list {
   display: flex;
   flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-nav__link {
@@ -161,8 +209,8 @@
   }
 
   .site-nav__link {
-    padding: var(--chip-pad-y) var(--space-5);  /* 6.5 / 20 from Figma */
-    border: 1px solid transparent;
+    padding: var(--chip-pad-y) var(--chip-pad-x);  /* 7.5 / 21 from Figma */
+    border: 1px solid var(--color-primary);        /* Figma: every link is an outlined pill */
     border-radius: var(--radius-pill);
     color: var(--color-primary);
     font-family: var(--font-ui);
@@ -171,7 +219,7 @@
   }
 
   .site-nav__link:hover {
-    border-color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
   }
 
   .site-nav__link[aria-current="page"] {
@@ -183,8 +231,9 @@
 
 
 /* ==========================================================================
-   2. Footer
-   Mobile: stacked. Desktop (1024+): two columns, 120 apart.
+   2. Footer  (id="contact", the nav's Contact link jumps here)
+   HTML order is links first, then "Let's Have Tea", which is how phones show it.
+   From 480 up the tea column moves to the left (CSS order), as in the desktop design.
    ========================================================================== */
 
 .site-footer {
@@ -204,7 +253,8 @@
 }
 
 .site-footer__label {
-  margin-bottom: var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: inherit;
   font-family: var(--font-sans);
   font-size: var(--text-lead);
   font-weight: var(--weight-medium);
@@ -214,7 +264,10 @@
 .contact-links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .contact-link {
@@ -222,7 +275,9 @@
   align-items: center;
   gap: var(--space-3);
   color: var(--color-on-footer);
-  font-size: var(--text-body);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
   text-decoration: none;
 }
 
@@ -232,44 +287,61 @@
 
 .contact-link svg {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 1em;   /* icon matches the text size, 18 → 24 */
+  height: 1em;
 }
 
 .site-footer__tea {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .site-footer__teapot {
-  width: clamp(5rem, 3.5rem + 6vw, 8.5rem);
+  align-self: flex-end;  /* Figma: teapot sits at the right end, above the title */
+  width: clamp(5.5rem, 2.67rem + 11.62vw, 13.125rem);  /* 88 → 210, Figma teapot + drops */
   height: auto;
 }
 
 .site-footer__title {
+  margin: 0;
+  color: inherit;
   font-family: var(--font-serif);
   font-size: var(--text-footer);
   font-weight: var(--weight-regular);
   line-height: var(--leading-display);
 }
 
-@media (min-width: 1024px) {
-  .site-footer {
-    padding-block: var(--space-16);
-  }
-
+/* ⇄ LAYOUT SWITCH [L4] Footer: 1 column → 2 columns at 480px
+   Check: the gap between the columns (24 at 480 → 120 at 1440) and vertical alignment. */
+@media (min-width: 480px) {
   .site-footer__inner {
     flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-30);
+    align-items: center;
+    gap: clamp(var(--space-6), -1.5rem + 10vw, var(--space-30));  /* 24 at 480 → 120 at 1440 */
   }
 
   .site-footer__tea {
-    align-items: flex-end;
-    text-align: right;
+    order: -1;  /* tea + teapot on the left, links on the right */
+    min-width: 0;
+  }
+
+  .site-footer__contact {
+    min-width: 0;
+  }
+
+  .contact-link span {
+    overflow-wrap: anywhere;  /* long email can break on narrow tablets instead of overflowing */
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    padding-block: clamp(var(--space-16), 6.25vw, 5.625rem);  /* ~90 at 1440, as in Figma */
+  }
+
+  .site-footer__label {
+    text-transform: uppercase;  /* Figma: uppercase on desktop only */
   }
 }
 
@@ -299,6 +371,10 @@
 }
 
 @media (min-width: 1024px) {
+  .chip-list {
+    gap: var(--space-3);  /* Figma: 14 */
+  }
+
   .chip {
     font-family: var(--font-ui);  /* Open decision 3 in DESIGN.md: delete this rule to keep Satoshi everywhere */
   }
@@ -308,8 +384,8 @@
 /* ==========================================================================
    4. Case-study cards
    .case-grid holds the cards. Add .case-card--feature to the first card for the
-   large desktop layout (image beside text, full width). Other cards sit two
-   to a row on desktop. The whole card is clickable via the title link.
+   large layout (image beside text, full width). Other cards sit two to a row
+   from 768 up; below 768 all cards stack. The whole card is clickable via the title link.
    ========================================================================== */
 
 .case-grid {
@@ -378,46 +454,59 @@
 }
 
 .case-card__text {
-  color: var(--color-text-body);
+  color: var(--color-text);  /* Figma: black */
   font-size: var(--text-body);
 }
 
+/* ⇄ LAYOUT SWITCH [L2] Case-study grid: 1 column → 2 columns at 768px
+   Large feature card on top, the other cards two to a row.
+   Check: row gap (32) and column gap (22 in Figma, 20 here). */
 @media (min-width: 768px) {
-  .case-card__body {
-    padding: var(--space-6) var(--space-6) var(--space-8);
-  }
-}
-
-@media (min-width: 1024px) {
   .case-grid {
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-5);  /* ~22 in Figma */
+    row-gap: var(--space-8);     /* 32 */
+    column-gap: var(--space-5);  /* 20 (Figma 22) */
   }
 
+  .case-card__media {
+    aspect-ratio: 547 / 434;     /* Figma small-card image */
+  }
+
+  .case-card__body {
+    padding: var(--space-8) 11.5% var(--space-8);  /* Figma: text block 422 wide, centred in a 547 card */
+  }
+
+  /* ⇄ LAYOUT SWITCH [L3] Feature card: image on top → image beside text at 768px
+     Check: image/text split (50/50), gap (26 at 768 → 64 at 1440), right padding. */
   .case-card--feature {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: var(--space-16);  /* 64 between image and text */
+    gap: clamp(var(--space-6), -1.0875rem + 5.65vw, var(--space-16));  /* 26 at 768 → 64 at 1440 */
   }
 
   .case-card--feature .case-card__media {
     align-self: stretch;
-    aspect-ratio: auto;
-    min-height: 100%;
+    aspect-ratio: 558 / 645;     /* Figma large-card image (portrait) */
   }
 
   .case-card--feature .case-card__body {
-    padding: var(--space-8) var(--space-8) var(--space-8) 0;
+    padding: var(--space-6) var(--space-8) var(--space-6) 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-card--feature .case-card__body {
+    padding: var(--space-8) var(--space-16) var(--space-8) 0;  /* 64 right, Figma ~72 */
   }
 }
 
 
 /* ==========================================================================
-   5. About blocks
-   A subhead, a paragraph, then a photo grid (1 large over 2 small).
-   Blocks after the first get a hairline divider above them.
+   5. About blocks + photo carousel
+   A subhead, a paragraph, then a photo carousel.
+   Phones/tablets: hairline divider between blocks. Desktop: no dividers (Figma).
    ========================================================================== */
 
 .about-block {
@@ -432,84 +521,248 @@
 }
 
 .about-block__text {
-  color: var(--color-text-body);
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-
-.photo-grid__item {
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-card);
-  background-color: var(--color-placeholder);
-}
-
-.photo-grid__item--large {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-
-.photo-grid__item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 42rem;  /* Figma: 675 wide on desktop */
+  color: var(--color-text);
 }
 
 @media (min-width: 1024px) {
   .about-block {
-    gap: var(--space-6);
-    padding-block: var(--space-12);
+    gap: var(--space-5);  /* 20 */
+    padding-block: var(--space-6);
   }
 
-  .photo-grid {
-    gap: var(--space-5);
+  .about-block + .about-block {
+    border-top: 0;
+  }
+}
+
+/* ---------- Carousel ----------
+   A row of captioned photos that scrolls sideways and snaps to each one.
+   Phones: swipe; one photo fills most of the width and the next one peeks in.
+   Desktop: about two photos show at once, with prev/next buttons.
+   Keyboard: Tab to the row, then use the arrow keys. Works without JS (buttons hide). */
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.carousel__track {
+  display: flex;
+  align-items: flex-start;            /* slides with short captions don't stretch */
+  gap: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;               /* hide the scrollbar (Firefox) */
+}
+
+.carousel__track::-webkit-scrollbar {  /* hide the scrollbar (Chrome, Safari) */
+  display: none;
+}
+
+/* One slide = a photo with a caption under it:
+   <li class="carousel__slide"><figure><img …><figcaption class="carousel__caption">…</figcaption></figure></li>
+   Use <div class="carousel__placeholder"></div> in place of the <img> until a photo is ready. */
+
+.carousel__slide {
+  flex: 0 0 85%;                      /* phones: next photo peeks in at the edge */
+  scroll-snap-align: start;
+}
+
+.carousel__slide img,
+.carousel__placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;                /* every photo is cropped to the same shape */
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background-color: var(--color-placeholder);
+}
+
+.carousel__caption {
+  margin-top: var(--space-3);
+  color: var(--color-text-body);
+  font-size: var(--text-meta);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+
+.carousel__controls {
+  display: none;                      /* shown by JS, see .js rule below */
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.js .carousel__controls {
+  display: flex;
+}
+
+.carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.carousel__btn:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: var(--color-on-footer);  /* white */
+}
+
+.carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .carousel__slide {
+    flex-basis: 60%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel__track {
+    gap: var(--space-5);  /* 20, as in Figma */
+  }
+
+  .carousel__slide {
+    flex-basis: min(400px, 45%);  /* Figma: 400 × 300 photos, 2½–3 visible */
   }
 }
 
 
 /* ==========================================================================
    6. Experience items
-   Title line: "Role @ Company | dates", then a short description.
-   Wrap a run of them in .exp-list.
+   Title line: "Role @ Company | dates", then an optional short description.
+   Each item has a black line under it. Wrap a run of them in .exp-list.
    ========================================================================== */
 
 .exp-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-1);  /* 4 */
+  max-width: 48rem;     /* Figma: 767 */
+}
+
+.exp-item {
+  padding-block: var(--space-2);  /* 8 */
+  border-bottom: 1px solid var(--color-text);
 }
 
 .exp-item__title {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-title);
   font-weight: var(--weight-bold);
   line-height: var(--leading-heading);
 }
 
-.exp-item__dates {
-  color: var(--color-text-muted);
-  font-weight: var(--weight-medium);
-  white-space: nowrap;
-}
-
 .exp-item__desc {
-  margin-top: var(--space-2);
-  color: var(--color-text-body);
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
   font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-body);
 }
 
+
+/* ==========================================================================
+   7. Skip link
+   First thing in <body>. Hidden until a keyboard user presses Tab, then it
+   lets them jump past the header straight to <main id="main">.
+   ========================================================================== */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-on-footer);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+
+/* ==========================================================================
+   8. Page hero  (Home "Hi, I'm Chloe!", About "About me")
+   Tall (about 60% of the screen) with the text at the bottom, leaving room
+   above for graphics. Title + intro, then optional muted lines under them.
+   ========================================================================== */
+
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-height: 60vh;   /* fallback for older browsers */
+  min-height: 60svh;  /* "small viewport" units ignore the phone browser bar */
+  padding-block: var(--space-12) var(--space-6);
+}
+
+.page-hero__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.page-hero__title {
+  margin: 0;
+}
+
+.page-hero__intro {
+  margin: 0;
+  max-width: 32ch;
+  font-size: var(--text-intro);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+}
+
+.page-hero__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+}
+
+/* ⇄ LAYOUT SWITCH [L1] Page hero: title above intro → title | intro side by side at 1024px
+   Check: column split (Figma 524 | 591), vertical alignment, 60vh height. */
 @media (min-width: 1024px) {
-  .exp-list {
-    gap: var(--space-8);
+  .page-hero__top {
+    display: grid;
+    grid-template-columns: minmax(0, 524fr) minmax(0, 591fr);
+    align-items: start;
+    gap: 0;
   }
 
-  .exp-item__desc {
-    font-weight: var(--weight-medium);  /* Figma: meta is medium on desktop */
+  .page-hero__intro {
+    max-width: none;
+    font-weight: var(--weight-regular);  /* Figma: regular on desktop */
+    line-height: var(--leading-tight);   /* 36 / 36 */
   }
 }

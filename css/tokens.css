@@ -88,7 +88,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --chip-pad-y: 0.4rem;        /* ~6.5 */
-    --chip-pad-x: var(--space-5); /* 20 */
+    --chip-pad-y: 0.46875rem;  /* 7.5, Figma chips and nav pills */
+    --chip-pad-x: 1.3125rem;   /* 21 */
   }
 }

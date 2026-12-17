@@ -6,6 +6,54 @@
      <script>document.documentElement.classList.add("js");</script>
    ========================================================================== */
 
+/* ---------- Photo carousels ----------
+   Prev/next buttons scroll one photo at a time and grey out at either end.
+   Swiping and arrow keys are handled by the browser (CSS scroll-snap). */
+
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll(".carousel").forEach(function (carousel) {
+    const track = carousel.querySelector(".carousel__track");
+    const prev = carousel.querySelector("[data-carousel-prev]");
+    const next = carousel.querySelector("[data-carousel-next]");
+    if (!track || !prev || !next) return;
+
+    function step() {
+      const slide = track.querySelector(".carousel__slide");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
+    }
+
+    function update() {
+      const max = track.scrollWidth - track.clientWidth - 1;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max;
+    }
+
+    function go(direction) {
+      track.scrollBy({
+        left: direction * step(),
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    }
+
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+
+    let ticking = false;
+    track.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { update(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+})();
+
 (function () {
   "use strict";
 
