@@ -47,22 +47,69 @@
     <section class="page-hero container" aria-labelledby="about-title">
       <div class="page-hero__top">
         <h1 class="page-hero__title" id="about-title">About me</h1>
-        <!-- TODO: intro from Figma (it's placeholder text there too) -->
-        <p class="page-hero__intro">A short intro about who you are and what you care about.</p>
+        <p class="page-hero__intro"> Being able to design well also means living through my own meaningful experiences
+        </p>
       </div>
     </section>
 
-    <!-- ========== Why design? (text | portrait photo) ========== -->
+    <!-- ========== Why design? (text | photo carousel) ==========
+         The text on the left follows the photo on the right: panel 1 shows with
+         photo 1, panel 2 with photo 2, and so on. To add a pair, add a
+         <div class="about-why__panel" data-panel> AND a <li class="carousel__slide">,
+         in the same position. The first panel keeps class="is-active". -->
     <section class="about-why container" aria-labelledby="why-design">
       <div class="about-why__text">
-        <h2 class="about-why__title" id="why-design">Why design?</h2>
-        <!-- TODO: paste "Why design?" text from Figma -->
-        <p>First paragraph about how you got into design.</p>
-        <p>Second paragraph.</p>
-        <p>Third paragraph.</p>
+        <div class="about-why__panels" id="why-panels" aria-live="polite">
+          <div class="about-why__panel is-active" data-panel>
+            <h2 class="about-why__title" id="why-design">How did I get here?</h2>
+            <p>Growing up, I went through many hobbies, from piano to swimming to ballet. My career interests were no different. I was drawn to marketing, design, and tech, each for different reasons. But growing up in Brooklyn, surrounded by innovation and community, I knew I wanted to create. That eventually led me to UX/Product Design, where all those interests meet.</p>
+              <br>
+              <p>Now, I'm a fourth-year UX and Interaction Design student at Drexel University in Philly.</p>
+          </div>
+          <div class="about-why__panel" data-panel>
+            <h2 class="about-why__title" id="why-design">Finding where I fit in design</h2>
+            <p>My time at URBN brought me closer to becoming a product designer. Working across small and large e-commerce companies, I learned how even the smallest design decisions shape a customer's experience and connect to larger business goals.</p>
+              <br>
+              <p>Along the way, I found my strengths in designing flows, crafting interfaces, and bringing designs into code. Most importantly, I learned to keep people at the center of everything I create.</p>
+          </div>
+          <div class="about-why__panel" data-panel>
+            <h2 class="about-why__title" id="why-design">What keeps me motivated?</h2>
+            <p>Outside of work, I'm still drawn to the same things that brought me to design: creativity, community, and building things from the ground up.</p>
+              <br>
+              <p>Whether I'm designing for customers, communities, or myself, I'm always learning and exploring how design can bring people closer together.</p>
+          </div>
+        </div>
       </div>
+
       <div class="about-why__media">
-        <!-- TODO: swap for <img src="images/..." alt="..."> (portrait photo, about 380 × 507) -->
+        <div class="carousel carousel--single" data-carousel-panels="why-panels">
+          <ul class="carousel__track" role="list" tabindex="0" aria-label="Why design photos">
+            <li class="carousel__slide" aria-label="1 of 3">
+              <figure>
+                <!-- TODO: -->
+                <img src="images/urbn_coop.webp" alt="My team at URBN" loading="lazy">
+              </figure>
+            </li>
+            <li class="carousel__slide" aria-label="2 of 3">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- TODO: swap for <img src="images/..." alt="..."> (landscape, 4:3) -->
+              </figure>
+            </li>
+            <li class="carousel__slide" aria-label="3 of 3">
+              <figure>
+                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- TODO: swap for <img src="images/..." alt="..."> (landscape, 4:3) -->
+              </figure>
+            </li>
+          </ul>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel__btn" type="button" data-carousel-next aria-label="Next photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -72,8 +119,7 @@
 
       <section class="about-block" aria-labelledby="community">
         <h3 id="community">A Community Builder</h3>
-        <!-- TODO: paste "A Community Builder" text from Figma -->
-        <p class="about-block__text">Placeholder paragraph about the communities you’re part of.</p>
+        <p class="about-block__text">Everywhere I go, I strive to connect with others and build meaningful relationships. In NYC,  </p>
         <div class="carousel">
           <ul class="carousel__track" role="list" tabindex="0" aria-label="Community photos">
             <li class="carousel__slide">
@@ -84,32 +130,32 @@
             </li>
             <li class="carousel__slide">
               <figure>
-                <img src="images/phillychi_conference.webp" alt="Picture with my presentation" loading="lazy">
+                <img src="images/phillychi_conference.jpeg" alt="Picture with my presentation" loading="lazy">
                 <figcaption class="carousel__caption">Presenting my work @ PhillyChi's UX Conference</figcaption>
               </figure>
             </li>
             <li class="carousel__slide">
               <figure>
-                <img src="images/apex_dtf.webp" alt="Apex @ Din Tai Fung" loading="lazy">
-                <figcaption class="carousel__caption">Apex for Youth</figcaption>
+                <img src="images/alumni-program.jpg" alt="Apex" loading="lazy">
+                <figcaption class="carousel__caption">My AAPI community back in NYC</figcaption>
               </figure>
             </li>
             <li class="carousel__slide">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Placeholder image</figcaption>
+                <img src="images/apex_dtf.webp" alt="Apex @ Din Tai Fung" loading="lazy">
+                <figcaption class="carousel__caption">Apex for Youth x Din Tai Fung (what a day!)</figcaption>
+              </figure>
+            </li>
+            <li class="carousel__slide">
+              <figure>
+                <img src="images/legacy_1.jpeg" alt="Legacy group picture" loading="lazy">
+                <figcaption class="carousel__caption">1st Place w/ my Dance team</figcaption>
               </figure>
             </li>
             <li class="carousel__slide">
               <figure>
                 <img src="images/legacy.webp" alt="Legacy group picture" loading="lazy">
-                <figcaption class="carousel__caption">Dance Community</figcaption>
-              </figure>
-            </li>
-            <li class="carousel__slide">
-              <figure>
-                <img src="images/legacy_2.webp" alt="Legacy group picture" loading="lazy">
-                <figcaption class="carousel__caption">Dance Community</figcaption>
+                <figcaption class="carousel__caption">Different generations of my dance team together</figcaption>
               </figure>
             </li>
           </ul>
@@ -126,26 +172,32 @@
 
       <section class="about-block" aria-labelledby="photographer">
         <h3 id="photographer">A Photographer</h3>
-        <!-- TODO: paste "A Photographer" text from Figma -->
-        <p class="about-block__text">Placeholder paragraph about your photography.</p>
+        <p class="about-block__text">A photography class from freshman year has changed my perspective on the world and reminded me to look up once in a while</p>
         <div class="carousel">
           <ul class="carousel__track" role="list" tabindex="0" aria-label="Photography photos">
-            <li class="carousel__slide">
+            <li class="carousel__slide carousel_portrait">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <img src="images/photo-6.jpg" alt="A photo of a landscape" loading="lazy">
               </figure>
             </li>
-            <li class="carousel__slide">
+            <li class="carousel__slide carousel_portrait">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <img src="images/photo-1.jpg" alt="A photo of a cityscape" loading="lazy">
               </figure>
             </li>
-            <li class="carousel__slide">
+            <li class="carousel__slide carousel_portrait">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <img src="images/photo-2.jpg" alt="A photo of a close-up" loading="lazy">
+              </figure>
+            </li>
+            <li class="carousel__slide carousel_portrait">
+              <figure>
+                <img src="images/photo-4.jpg" alt="A photo of a landscape" loading="lazy">
+              </figure>
+            </li>
+            <li class="carousel__slide carousel_portrait">
+              <figure>
+                <img src="images/photo-0.jpg" alt="A photo of a landscape" loading="lazy">
               </figure>
             </li>
           </ul>
@@ -162,26 +214,31 @@
 
       <section class="about-block" aria-labelledby="engineer">
         <h3 id="engineer">A Design Engineer</h3>
-        <!-- TODO: paste "A Design Engineer" text from Figma -->
-        <p class="about-block__text">Placeholder paragraph about your design engineering work.</p>
+        <p class="about-block__text">Lately, I've been bridging the gap between design and development, creating my own websites from a playful zodiac game to a comprehensive credit card comparison tool.</p>
         <div class="carousel">
           <ul class="carousel__track" role="list" tabindex="0" aria-label="Design engineering photos">
             <li class="carousel__slide">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <a href="https://idm231-cp3282.netlify.app/" target="_blank" rel="noopener noreferrer">
+                  <img src="images/zodiac_website_1.jpg" alt="Zodaic website graphic" loading="lazy">
+                </a>
+                <figcaption class="carousel__caption">Zodiac Website </figcaption>
               </figure>
             </li>
             <li class="carousel__slide">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <a href="https://digmstudents.westphal.drexel.edu/~cp3282/idm232-cp3282/" target="_blank" rel="noopener noreferrer">
+                  <img src="images/recipe_website.jpg" alt="Recipe website graphic" loading="lazy">
+                </a>
+                <figcaption class="carousel__caption">Recipe Finder Website</figcaption>
               </figure>
             </li>
             <li class="carousel__slide">
               <figure>
-                <div class="carousel__placeholder" aria-hidden="true"></div>  <!-- swap for <img src="images/..." alt="..." loading="lazy"> -->
-                <figcaption class="carousel__caption">Caption goes here</figcaption>
+                <a href="https://idmt380-chase-card-comparison.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <img src="images/chase_website.jpg" alt="Chase website graphic" loading="lazy">
+                </a>
+                <figcaption class="carousel__caption">Chase Credit Card Comparison Redesign</figcaption>
               </figure>
             </li>
           </ul>
@@ -244,13 +301,13 @@
             </a>
           </li>
           <li>
-            <a class="contact-link" href="https://www.linkedin.com/in/chloepeng0/">
+            <a class="contact-link" href="https://www.linkedin.com/in/chloepeng0/" target="_blank">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
               <span>linkedin/chloepeng0</span>
             </a>
           </li>
           <li>
-            <a class="contact-link" href="https://github.com/chloe-peng">
+            <a class="contact-link" href="https://github.com/chloe-peng" target="_blank">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
               <span>github/chloe-peng</span>
             </a>
@@ -259,7 +316,6 @@
       </div>
 
       <div class="site-footer__tea">
-        <!-- TODO: export the teapot + drops group from Figma as SVG and save it over images/teapot.svg -->
         <img class="site-footer__teapot" src="images/teapot.svg" alt="" width="210" height="100">
         <p class="site-footer__title">Let’s Have Tea</p>
       </div>

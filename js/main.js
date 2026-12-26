@@ -8,7 +8,14 @@
 
 /* ---------- Photo carousels ----------
    Prev/next buttons scroll one photo at a time and grey out at either end.
-   Swiping and arrow keys are handled by the browser (CSS scroll-snap). */
+   Swiping and arrow keys are handled by the browser (CSS scroll-snap).
+
+   Linked text (About "Why design?"): give the carousel
+     data-carousel-panels="ID"
+   where ID is the id of an element holding one [data-panel] per slide, in the
+   same order. Whichever photo is showing, its panel gets .is-active and the
+   others are hidden. This follows the photo, so it works for the buttons,
+   swiping and the keyboard alike. */
 
 (function () {
   "use strict";
@@ -21,16 +28,51 @@
     const next = carousel.querySelector("[data-carousel-next]");
     if (!track || !prev || !next) return;
 
+    const slides = Array.from(track.querySelectorAll(".carousel__slide"));
+    const panelsId = carousel.getAttribute("data-carousel-panels");
+    const panelBox = panelsId ? document.getElementById(panelsId) : null;
+    const panels = panelBox ? Array.from(panelBox.querySelectorAll("[data-panel]")) : [];
+    let current = -1;
+
     function step() {
-      const slide = track.querySelector(".carousel__slide");
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
+      return slides.length ? slides[0].getBoundingClientRect().width + gap : track.clientWidth;
+    }
+
+    // The slide whose left edge is closest to the track's left edge is the one showing
+    function activeIndex() {
+      const left = track.getBoundingClientRect().left;
+      let best = 0;
+      let bestDistance = Infinity;
+      slides.forEach(function (slide, i) {
+        const distance = Math.abs(slide.getBoundingClientRect().left - left);
+        if (distance < bestDistance) { bestDistance = distance; best = i; }
+      });
+      // At the far right end the last slide may never reach the left edge
+      if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 1) best = slides.length - 1;
+      return best;
+    }
+
+    function showPanel(index) {
+      panels.forEach(function (panel, i) {
+        const active = i === index;
+        panel.classList.toggle("is-active", active);
+        panel.setAttribute("aria-hidden", String(!active));
+      });
     }
 
     function update() {
       const max = track.scrollWidth - track.clientWidth - 1;
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= max;
+
+      const index = activeIndex();
+      if (index !== current) {
+        current = index;
+        if (panels.length) showPanel(index);
+        // Other scripts can listen for this: carousel.addEventListener("carousel:change", …)
+        carousel.dispatchEvent(new CustomEvent("carousel:change", { detail: { index: index } }));
+      }
     }
 
     function go(direction) {

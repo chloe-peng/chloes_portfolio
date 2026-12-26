@@ -4,13 +4,15 @@
    items are in components.css.
    ========================================================================== */
 
-/* ---------- Why design? (text + portrait photo) ---------- */
+/* ---------- Why design? (text + photo carousel) ----------
+   The text panels on the left change with the photo on the right
+   (logic: "Linked text" in js/main.js). */
 
 .about-why {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  padding-block: var(--space-6) var(--space-8);
+  padding-block: var(--space-4) var(--space-8);
 }
 
 .about-why__text {
@@ -20,53 +22,64 @@
 }
 
 .about-why__title {
-  margin: 0;
+  margin-bottom: var(--space-2);
   font-family: var(--font-sans);
   font-size: var(--text-subhead);
   font-weight: var(--weight-bold);
   line-height: var(--leading-heading);
 }
 
-.about-why__text p {
+.about-why__panel p {
   margin: 0;
 }
 
+.about-why__panel p + p {
+  margin-top: var(--space-4);
+}
+
+/* With JS on, all panels sit in the same grid cell, so the box is as tall as
+   the longest one and the page doesn't jump when the text changes. Only the
+   .is-active panel is visible. (Without JS every panel simply shows, stacked.) */
+.js .about-why__panels {
+  display: grid;
+}
+
+.js .about-why__panel {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.js .about-why__panel:not(.is-active) {
+  opacity: 0;
+  visibility: hidden;  /* also hides it from screen readers and Tab */
+}
+
 .about-why__media {
-  order: -1;            /* phones: photo above the text (Figma mobile) */
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-card);
-  background-color: var(--color-placeholder);
+  order: -1;            /* phones: photos above the text (Figma mobile) */
+  min-width: 0;         /* lets the carousel shrink inside the grid */
 }
 
-.about-why__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ⇄ LAYOUT SWITCH [L5] Why design?: photo above text → text | photo side by side at 1024px
-   Check: column split (Figma 700 | 380), the gap between them, photo shape (380 × 507). */
+/* ⇄ LAYOUT SWITCH [L5] Why design?: photos above text → text | photo  side by side at 1024px
+   Check: column split (Figma 533 | 581), the gap between them, vertical alignment. */
 @media (min-width: 1024px) {
   .about-why {
     display: grid;
-    grid-template-columns: minmax(0, 700fr) minmax(0, 380fr);
+    grid-template-columns: minmax(0, 533fr) minmax(0, 581fr);
     justify-content: space-between;
     align-items: start;
-    column-gap: var(--space-8);
+    column-gap: var(--space-12);
     padding-block: var(--space-6) var(--space-12);
   }
 
   .about-why__media {
-    order: 0;           /* desktop: photo on the right */
-    aspect-ratio: 380 / 507;
+    order: 0;           /* desktop: photos on the right */
   }
 }
 
 /* ---------- Sections ("What is Chloe being?", "Now, what is Chloe doing?") ---------- */
 
 .about-section {
-  padding-block: var(--space-6) var(--space-8);
+  padding-block: var(--space-4) var(--space-8);
 }
 
 .about-section__title {
