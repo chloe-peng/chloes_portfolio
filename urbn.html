@@ -15,81 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/case-study.css">
-  <style>
-    /* URBN brand: page-level overrides so the shared template (and Bloom, Kami) stay unchanged.
-       Yellow is only ever a fill with black text on top, never a text colour. */
-    :root {
-      --accent: #FFDB00;
-      --accent-soft: #F2F1ED;
-      --blue: #111111;       /* template's UI colour, neutral on this page; the header keeps the site blue */
-      --blue-soft: #FFDB00;
-      --muted: #6B6B70;
-      --card: #F2F1ED;
-    }
-    .hero { background: var(--accent); }
-    .hero h1 { color: var(--ink); text-shadow: none; }
-    .hero__text { max-width: 600px; }
-    .hero__sub { margin: 14px 0 0; color: var(--ink); font-size: 15.5px; line-height: 1.5; }
-    @media (min-width: 901px) { .hero__image { height: 94%; bottom: -6px; right: 5%; } }
-    @media (max-width: 1340px) and (min-width: 901px) { .hero__text { max-width: 44vw; } .hero h1 { font-size: 31px; } .hero__image { height: auto; width: 42vw; bottom: 0; } }
-    /* phones and tablets: text on top, devices sitting on the bottom edge */
-    @media (max-width: 900px) {
-      .hero { height: auto; display: flex; flex-direction: column-reverse; padding-top: 40px; }
-      .hero__text { position: static; padding: 0 32px; }
-      .hero__image { position: static; transform: none; align-self: center; height: auto; width: min(420px, 82%); margin-top: 32px; }
-    }
-    @media (max-width: 640px) { .hero { padding-top: 32px; } .hero__text { padding: 0 16px; } .hero__sub { font-size: 14px; } }
-
-    .chip { border: 0; background: var(--accent); color: var(--ink); border-radius: 999px; padding: 4px 16px; }
-    .stats--accent li { background: var(--accent); color: var(--ink); }
-    .toc a.is-active::before { background: var(--accent); box-shadow: 0 0 0 1px var(--ink); }
-
-    /* two parts in one page */
-    .sidebar { overflow-y: auto; }
-    .toc a { padding: 5px 12px; }
-    .toc .toc__part { margin: 12px 4px 4px; color: var(--ink); font-weight: 600; font-size: 12px; }
-    .part { background: var(--accent); color: var(--ink); padding: 52px 64px; }
-    .part span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
-    .part h2 { font-size: 44px; letter-spacing: -0.02em; }
-    .section .h2-next { margin-top: 64px; }
-    .section h2 + .body, .section h2 + .list { margin-top: 22px; }
-    .section h3 { margin-top: 44px; }
-    .card h3, .insights h3 { margin-top: 0; }
-    .list { margin: 0; padding-left: 1.2em; max-width: var(--read-max); }
-    .list li { margin-bottom: 10px; }
-    .list strong, .insights strong { color: var(--ink); }
-
-    /* diagrams: white cards; on phones they scroll sideways so the labels stay readable */
-    .media--diagram { background: var(--white); border: 1px solid var(--line); }
-    .media--diagram img { height: auto; }  /* width/height attributes hold the space so sidebar links land correctly */
-    .swipe-hint { display: none; }
-    @media (max-width: 640px) {
-      .media--diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .media--diagram img { width: 860px; max-width: none; }
-      .swipe-hint { display: inline; }
-      .part { padding: 36px 16px; }
-      .part h2 { font-size: 32px; }
-      .stats--accent { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 1100px) and (min-width: 641px) { .part { padding: 44px 40px; } }
-
-    /* placeholders: replace each .ph with the image or video in the comment above it */
-    .ph {
-      display: grid; place-content: center; text-align: center;
-      border: 1.5px dashed #A9A69C; border-radius: 12px; background: #FAFAF8;
-      color: #55555C; font-size: 13.5px; line-height: 1.45; padding: 16px;
-    }
-    .ph b { color: var(--ink); }
-    .ph--frame { aspect-ratio: 4 / 3; margin-bottom: 18px; }
-    .ph--phone { aspect-ratio: 375 / 812; width: 100%; max-width: 260px; margin: 0 auto; border-radius: 18px; }
-    .ph--ipad { aspect-ratio: 3 / 4; border-radius: 18px; width: 100%; max-width: 420px; margin: 0 auto; }
-    .screen--ipad { max-width: 420px; margin: 0 auto; }
-    .screen--ipad video { aspect-ratio: 3 / 4; }
-    .media--pad figcaption { text-align: center; }
-    .directions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .directions .num { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
-    @media (max-width: 900px) { .directions { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="css/urbn.css">
 </head>
 <body>
 
@@ -295,7 +221,7 @@
         </div>
       </section>
 
-      <header class="part"><span>Project #2 2</span><h2>Large-screen optimization</h2></header>
+      <header class="part"><span>Project #2</span><h2>Large-screen optimization</h2></header>
 
       <section class="section" id="ls-overview">
         <span class="eyebrow">Large-screen optimization | Overview</span>

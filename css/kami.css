@@ -1,0 +1,44 @@
+/* ==========================================================================
+   kami.css: Kami case study only (kami.html)
+   Load after case-study.css. Overrides the shared template with Kami's brand,
+   so the template (and the other case studies) stay unchanged.
+   ========================================================================== */
+
+:root {
+  --accent: #D72F19;
+  --accent-soft: #F1E7DB;
+  --kami-navy: #1D152C;
+  --kami-yellow: #FEBF43;
+}
+
+/* ---------- hero ---------- */
+.hero { background: linear-gradient(120deg, #E9573C 0%, #D72F19 50%, #B3220F 100%); }
+.hero h1 { text-shadow: 0 2px 12px rgba(60, 10, 0, .3); }
+
+/* ---------- diagrams ----------
+   The sideways scroll on phones is shared, see case-study.css. */
+.media--brand { background: var(--accent-soft); }
+.media--brand img { border-radius: var(--radius); }
+
+/* ---------- before / after comparison ---------- */
+.compare { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: start; max-width: 900px; margin: 0 auto; }
+.compare .wide img { width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(17, 17, 17, .10); background: var(--white); }
+.compare figcaption { text-align: center; }
+.compare figcaption b { display: block; color: var(--ink); font-size: 14.5px; }
+.compare .screen { max-width: 260px; justify-self: center; width: 100%; }
+
+/* ---------- testing scores + deliverables ---------- */
+.round-stat { display: block; color: var(--ink); font-size: 30px; font-weight: var(--weight-bold); letter-spacing: -0.01em; line-height: var(--leading-heading); margin-bottom: 4px; }
+.deliverables li { margin-bottom: 6px; }
+
+/* ---------- responsive ---------- */
+@media (min-width: 901px) {
+  .hero__image { height: 100%; }
+}
+@media (max-width: 640px) {
+  .hero__image { height: 46%; top: 18px; }
+  .hero__text { bottom: 20px; }
+  .compare { grid-template-columns: 1fr; gap: 20px; }
+  .compare .screen { max-width: 220px; }
+  .round-stat { font-size: 24px; }
+}

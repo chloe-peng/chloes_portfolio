@@ -223,6 +223,7 @@ figcaption, .caption {
   margin-top: 10px;
 }
 .media--pad figcaption { margin-top: 18px; }
+.swipe-hint { display: none; }  /* shown on phones, where wide diagrams scroll sideways */
 
 /* stats */
 .stats {
@@ -337,7 +338,7 @@ blockquote.quote cite { display: block; font-style: normal; font-size: 13.5px; c
 .testimonial footer { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #55555C; }
 .testimonial img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 
-.more-time { margin: 0; padding-left: 1.2em; max-width: var(--read-max); }
+.more-time, .list, .deliverables { margin: 0; padding-left: 1.2em; max-width: var(--read-max); }
 .more-time li { margin-bottom: 8px; }
 .subhead { margin-top: 56px !important; }
 
@@ -396,6 +397,10 @@ blockquote.quote cite { display: block; font-style: normal; font-size: 13.5px; c
   .hmw { padding: 28px 22px; font-size: 22px; }
   .screens { gap: 12px; }
   .media--pad { padding: 16px; }
+  /* wide diagrams scroll sideways so the labels stay readable */
+  .media--brand, .media--diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .media--brand img, .media--diagram img { width: 860px; max-width: none; }
+  .swipe-hint { display: inline; }
   .tabs__panel { padding: 10px; }
   .end h2 { font-size: 28px; }
 }
