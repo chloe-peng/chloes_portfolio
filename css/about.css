@@ -108,7 +108,7 @@
     font-size: var(--text-display);  /* Figma: 100 here vs 80 for "My Work" (open decision 1 in DESIGN.md) */
   }
 
-  .about-exp + .about-exp {
-    margin-top: var(--space-4);  /* 32 between Past Experiences and Up Next */
-  }
+  /* .about-exp + .about-exp {
+    margin-top: var(--space-4);
+  } */
 }

@@ -83,6 +83,8 @@
     .ph--frame { aspect-ratio: 4 / 3; margin-bottom: 18px; }
     .ph--phone { aspect-ratio: 375 / 812; width: 100%; max-width: 260px; margin: 0 auto; border-radius: 18px; }
     .ph--ipad { aspect-ratio: 3 / 4; border-radius: 18px; width: 100%; max-width: 420px; margin: 0 auto; }
+    .screen--ipad { max-width: 420px; margin: 0 auto; }
+    .screen--ipad video { aspect-ratio: 3 / 4; }
     .media--pad figcaption { text-align: center; }
     .directions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .directions .num { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
@@ -117,7 +119,7 @@
 
 <main id="main">
   <section class="hero" aria-label="URBN">
-    <img class="hero__image" src="images/urbn/hero-devices.svg" alt="">
+    <img class="hero__image" src="images/urbn/hero-devices.jpg" alt="URBN app on iPhone and iPad">
     <div class="hero__text">
       <h1>Designing across the product lifecycle, from analytics to the build to stakeholder buy-in</h1>
       <p class="hero__sub">UX Designer Co-op · URBN: Urban Outfitters, Anthropologie, Free People · iOS app · Mar–Sep 2026</p>
@@ -210,22 +212,19 @@
         <h2>Three directions I explored</h2>
         <div class="cards directions">
           <div class="card">
-            <!-- TODO: <img src="images/urbn/direction-1.webp" alt="..." loading="lazy"> -->
-            <div class="ph ph--frame"><b>Placeholder</b>Exploration frame 1</div>
+            <img src="images/urbn/direction-1.jpg" alt="Simple solution wireframe" loading="lazy">
             <span class="num">1</span>
             <h3>Simple solutions</h3>
             <p>“If I were a user who wanted to remove an item from my Favorites, I'd want a guardrail in case I want to undo.”</p>
           </div>
           <div class="card">
-            <!-- TODO: <img src="images/urbn/direction-2.webp" alt="..." loading="lazy"> -->
-            <div class="ph ph--frame"><b>Placeholder</b>Exploration frame 2</div>
+            <img src="images/urbn/direction-2.jpg" alt="Multiple selection wireframe" loading="lazy">
             <span class="num">2</span>
             <h3>Selecting multiple at once</h3>
             <p>“If I were a user who wanted to clean up my Favorites, I'd want to remove multiple items at once without friction, and confirm these removals before proceeding.”</p>
           </div>
           <div class="card">
-            <!-- TODO: <img src="images/urbn/direction-3.webp" alt="..." loading="lazy"> -->
-            <div class="ph ph--frame"><b>Placeholder</b>Exploration frame 3</div>
+            <img src="images/urbn/direction-3.jpg" alt="Streamlined Favorites to cart workflow" loading="lazy">
             <span class="num">3</span>
             <h3>Streamline Favorites → cart</h3>
             <p>“If I were a user who knew exactly what products I wanted, I'd want to move them straight from my Favorites to my cart without picking a size each time.”</p>
@@ -269,8 +268,9 @@
         </figure>
         <p class="caption">Before → after: 4 interactions to remove an item become 2.<span class="swipe-hint"> Swipe to see it all.</span></p>
         <figure class="media media--pad">
-          <!-- TODO: <video src="images/urbn/favorites-current.mp4" poster="images/urbn/favorites-current-poster.webp" data-autoplay-on-view controls muted loop playsinline preload="metadata" aria-label="Removing items from Favorites in the current app"></video> inside <div class="screen" style="max-width:260px;margin:0 auto"> -->
-          <div class="ph ph--phone"><b>Placeholder</b>Screen recording of the current experience</div>
+          <div class="screen" style="max-width:260px;margin:0 auto">
+              <video src="images/urbn/favorites-current.mp4" poster="images/urbn/favorites-current-poster.webp" data-autoplay-on-view controls muted loop playsinline preload="metadata" aria-label="Removing items from Favorites in the current app"></video> 
+          </div>
           <figcaption>The current experience.</figcaption>
         </figure>
       </section>
@@ -283,7 +283,7 @@
           <li>Placement on the Q1 2027 roadmap</li>
         </ul>
         <!-- TODO: <div class="testimonials"><blockquote class="testimonial"><p>“Quote”</p><footer><span><b>Name</b>, title at URBN</span></footer></blockquote></div> -->
-        <div class="ph" style="margin-top:28px;min-height:150px;max-width:760px"><b>Placeholder</b>Manager testimonial</div>
+        <!-- <div class="ph" style="margin-top:28px;min-height:150px;max-width:760px"><b>Placeholder</b>Manager testimonial</div> -->
       </section>
 
       <section class="section" id="fav-reflection">
@@ -317,8 +317,7 @@
           <p>The mobile app's home page is built from components in a sequential order, each typically assigned one layout that's optimal for a mobile phone. On an iPad, those iPhone layouts were simply scaled up as is.</p>
         </div>
         <figure class="media media--pad">
-          <!-- TODO: <img src="images/urbn/ipad-before.webp" alt="..." loading="lazy"> -->
-          <div class="ph ph--ipad"><b>Placeholder</b>iPad screenshot: before</div>
+          <img src="images/urbn/ipad-before.png" alt="URBN app on iPad before phase 1" loading="lazy">
           <figcaption>Before: iPhone layouts scaled up on an iPad.</figcaption>
         </figure>
       </section>
@@ -381,8 +380,9 @@
         <p class="caption">The Phase 1 guidelines, redrawn as diagrams.<span class="swipe-hint"> Swipe to see it all.</span></p>
         <div class="body" style="margin-top:32px"><p>The purpose was to add responsiveness to the app. Many components were hard-coded to be ideal for a mobile screen.</p></div>
         <figure class="media media--pad">
-          <!-- TODO: <img src="images/urbn/ipad-after.webp" alt="..." loading="lazy"> -->
-          <div class="ph ph--ipad"><b>Placeholder</b>iPad screenshot: after</div>
+          <div class="screen screen--ipad">
+            <video src="images/urbn/ipad-after.mp4" poster="images/urbn/ipad-after-poster.webp" data-autoplay-on-view controls muted loop playsinline preload="metadata" aria-label="Scrolling the home page of the Urban Outfitters app on an iPad after Phase 1"></video>
+          </div>
           <figcaption>After: Phase 1, live on iPad.</figcaption>
         </figure>
       </section>
@@ -448,7 +448,6 @@
     </div>
 
     <div class="site-footer__tea">
-      <!-- TODO: export the teapot + drops group from Figma as SVG and save it over images/teapot.svg -->
       <img class="site-footer__teapot" src="images/teapot.svg" alt="" width="210" height="100">
       <p class="site-footer__title">Let’s Have Tea</p>
     </div>
